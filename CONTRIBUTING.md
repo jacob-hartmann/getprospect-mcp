@@ -78,6 +78,7 @@ pnpm format
   - **`tools/`**: MCP tools (functions callable by LLMs)
   - **`resources/`**: MCP resources (data accessible to LLMs)
   - **`prompts/`**: MCP prompts (templates for LLMs)
+  - **`server/`**: Server factory and HTTP transport
 - **`dist/`**: Compiled output
 
 ## Coding Standards
@@ -107,7 +108,7 @@ These templates help ensure you provide all the necessary information for us to 
 
 ## API Reference
 
-For information about the GetProspect API, refer to the official documentation: <https://getprospect.com/api>
+For information about the GetProspect API, refer to the official documentation: <https://getprospect.com/api-docs>
 
 ## License
 

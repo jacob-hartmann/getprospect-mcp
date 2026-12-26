@@ -5,18 +5,17 @@
 [![npm version](https://img.shields.io/npm/v/getprospect-mcp.svg)](https://www.npmjs.com/package/getprospect-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server for the [GetProspect](https://getprospect.com) lead generation platform. Enables AI assistants like Claude to search for leads, find emails, manage contacts, and interact with your GetProspect CRM.
+A [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server for the [GetProspect](https://getprospect.com) lead generation platform. It lets AI assistants such as Claude search for leads, find and verify emails, save contacts and manage the rest of a GetProspect workspace.
 
 ## Features
 
-- **Email Discovery** — Verify emails, find emails by name + company, lookup contacts by email
-- **Lead Search** — Search leads and companies with rich filters (title, seniority, industry, location)
-- **Contact Management** — Full CRUD for CRM contacts with property support
-- **Company Management** — Full CRUD for CRM companies
-- **List Management** — Create, update, delete lists; add contacts to lists; view list sizes and contents
-- **LinkedIn Enrichment** — Enrich contacts by LinkedIn URL
-- **Workspace Properties** — Browse all custom properties in your workspace
-- **Dual Transport** — Supports both stdio and HTTP (StreamableHTTP) transports
+- One tool for each operation of the GetProspect API v2 (86 tools). The only one left out is the live event stream (`GET /v2/events`); use webhooks instead.
+- MCP revision 2026-07-28, while still serving 2025-era clients.
+- Resources, resource templates with completion, and prompts.
+- stdio and Streamable HTTP transports.
+- Optional tool filtering and a read-only mode.
+
+GetProspect charges email credits or wallet money for some operations. The tools that do say so in their descriptions.
 
 ## Installation
 
@@ -39,12 +38,23 @@ getprospect-mcp
 
 ### Environment Variables
 
-| Variable              | Required | Description                                                                   |
-| --------------------- | -------- | ----------------------------------------------------------------------------- |
-| `GETPROSPECT_API_KEY` | Yes      | API key from [GetProspect settings](https://app.getprospect.com/settings/api) |
-| `MCP_TRANSPORT`       | No       | Transport mode: `stdio` (default) or `http`                                   |
-| `MCP_SERVER_HOST`     | No       | HTTP server host (default: `127.0.0.1`)                                       |
-| `MCP_SERVER_PORT`     | No       | HTTP server port (default: `3000`)                                            |
+| Variable                   | Required | Description                                                        |
+| -------------------------- | -------- | ------------------------------------------------------------------ |
+| `GETPROSPECT_API_KEY`      | Yes      | API key from [GetProspect](https://app.getprospect.com/api)        |
+| `GETPROSPECT_API_BASE_URL` | No       | Override the API base URL (default: `https://api.getprospect.com`) |
+| `GETPROSPECT_TOOLSETS`     | No       | Comma-separated tool groups to load (default: all)                 |
+| `GETPROSPECT_READ_ONLY`    | No       | `true` registers only tools that change and spend nothing          |
+| `MCP_TRANSPORT`            | No       | `stdio` (default) or `http`                                        |
+| `MCP_SERVER_HOST`          | No       | HTTP server host (default: `127.0.0.1`)                            |
+| `MCP_SERVER_PORT`          | No       | HTTP server port (default: `3000`)                                 |
+
+The full tool list is large (about 200 kB of schemas). Set `GETPROSPECT_TOOLSETS`, for example `account,search,contacts,lists`, to load less. The groups are `account`, `email`, `verifications`, `search`, `contacts`, `companies`, `lists`, `jobs`, `trash`, `webhooks`, `blocklist`, `properties`.
+
+In read-only mode, `getprospect.search.leads` stays available without its `enrich_email` and `enrich_phone` inputs.
+
+### HTTP mode
+
+The HTTP endpoint has no client authentication, so if you set `MCP_SERVER_HOST` to a non-loopback address, anyone who can reach the port can use your GetProspect account (the server warns about this at startup). Keep it on loopback unless something in front of it controls access. Browser requests are accepted from localhost origins only, the `Host` header is checked when bound to loopback, and request bodies are limited to 100 kB.
 
 ### Claude Desktop Configuration
 
@@ -66,51 +76,174 @@ Add to your `claude_desktop_config.json`:
 
 ## Tools
 
-| Tool                                | Description                         |
-| ----------------------------------- | ----------------------------------- |
-| `getprospect.validate`              | Validate API key and connectivity   |
-| `getprospect.email.verify`          | Verify email deliverability         |
-| `getprospect.email.find`            | Find email by name and company      |
-| `getprospect.email.lookup`          | Lookup contact by email address     |
-| `getprospect.search.leads`          | Search leads with filters           |
-| `getprospect.search.companies`      | Search companies with filters       |
-| `getprospect.search.linkedin`       | Enrich contact by LinkedIn URL      |
-| `getprospect.search.fast`           | Quick search contacts and companies |
-| `getprospect.contacts.search`       | Search CRM contacts                 |
-| `getprospect.contacts.get`          | Get a specific contact              |
-| `getprospect.contacts.create`       | Create a new contact                |
-| `getprospect.contacts.update`       | Update a contact                    |
-| `getprospect.contacts.delete`       | Delete a contact                    |
-| `getprospect.contacts.addCompanies` | Link companies to a contact         |
-| `getprospect.companies.search`      | Search CRM companies                |
-| `getprospect.companies.get`         | Get a specific company              |
-| `getprospect.companies.create`      | Create a new company                |
-| `getprospect.companies.update`      | Update a company                    |
-| `getprospect.companies.delete`      | Delete a company                    |
-| `getprospect.lists.list`            | List all contact lists              |
-| `getprospect.lists.create`          | Create a new list                   |
-| `getprospect.lists.update`          | Update a list                       |
-| `getprospect.lists.delete`          | Delete lists                        |
-| `getprospect.lists.sizes`           | Get contact counts per list         |
-| `getprospect.lists.addContacts`     | Add contacts to a list              |
-| `getprospect.lists.contacts`        | Get contacts in a list              |
-| `getprospect.properties.list`       | List all workspace properties       |
+### account
+
+| Tool                                 | What it does            |
+| ------------------------------------ | ----------------------- |
+| `getprospect.validate`               | Current User            |
+| `getprospect.account.credits`        | Credit Balances         |
+| `getprospect.account.subscription`   | Subscription            |
+| `getprospect.account.usageSummary`   | Usage Summary           |
+| `getprospect.account.rateLimits`     | Rate Limits             |
+| `getprospect.account.apiLogs`        | Request Logs            |
+| `getprospect.notifications.list`     | List Notifications      |
+| `getprospect.notifications.markRead` | Mark Notifications Read |
+
+### email
+
+| Tool                           | What it does       |
+| ------------------------------ | ------------------ |
+| `getprospect.email.find`       | Find Email         |
+| `getprospect.email.verify`     | Verify Email       |
+| `getprospect.email.find_get`   | Find Email (GET)   |
+| `getprospect.email.verify_get` | Verify Email (GET) |
+
+### verifications
+
+| Tool                                | What it does                |
+| ----------------------------------- | --------------------------- |
+| `getprospect.verifications.list`    | List Bulk Verifications     |
+| `getprospect.verifications.create`  | Create Bulk Verification    |
+| `getprospect.verifications.get`     | Get Bulk Verification       |
+| `getprospect.verifications.cancel`  | Cancel Bulk Verification    |
+| `getprospect.verifications.results` | Bulk Verification Results   |
+| `getprospect.verifications.start`   | Start Bulk Verification     |
+| `getprospect.verifications.history` | Single Verification History |
+| `getprospect.verifications.inspect` | Inspect Email File          |
+
+### search
+
+| Tool                                | What it does                |
+| ----------------------------------- | --------------------------- |
+| `getprospect.search.leads`          | Search People               |
+| `getprospect.search.companies`      | Search Companies            |
+| `getprospect.search.fast`           | Search Suggestions          |
+| `getprospect.search.matchingTitles` | Preview Matching Job Titles |
+| `getprospect.search.smartJobTitles` | Smart Job Titles            |
+| `getprospect.search.enums`          | List Filter Vocabularies    |
+| `getprospect.search.enum`           | Get Filter Vocabulary       |
+
+### contacts
+
+| Tool                                  | What it does             |
+| ------------------------------------- | ------------------------ |
+| `getprospect.contacts.get`            | Get Person               |
+| `getprospect.email.lookup`            | Enrich Person            |
+| `getprospect.contacts.bulkEnrich`     | Bulk Enrich People       |
+| `getprospect.phone.find`              | Find Phone               |
+| `getprospect.contacts.count`          | Count People             |
+| `getprospect.contacts.previewCredits` | Preview Save Credits     |
+| `getprospect.contacts.create`         | Save People              |
+| `getprospect.contacts.saveSearch`     | Save a Whole Search      |
+| `getprospect.contacts.enrichSearch`   | Find Phones for a Search |
+| `getprospect.contacts.update`         | Edit Saved Person        |
+| `getprospect.contacts.delete`         | Move People to Trash     |
+
+### companies
+
+| Tool                               | What it does            |
+| ---------------------------------- | ----------------------- |
+| `getprospect.companies.get`        | Get Company             |
+| `getprospect.companies.enrich`     | Enrich Company          |
+| `getprospect.companies.bulkEnrich` | Bulk Enrich Companies   |
+| `getprospect.companies.create`     | Save Companies          |
+| `getprospect.companies.update`     | Edit Saved Company      |
+| `getprospect.companies.delete`     | Move Companies to Trash |
+
+### lists
+
+| Tool                                | What it does               |
+| ----------------------------------- | -------------------------- |
+| `getprospect.lists.list`            | List Lists                 |
+| `getprospect.lists.get`             | Get List                   |
+| `getprospect.lists.create`          | Create List                |
+| `getprospect.lists.update`          | Rename List                |
+| `getprospect.lists.delete`          | Delete List                |
+| `getprospect.lists.addContacts`     | Add People to List         |
+| `getprospect.lists.removeContacts`  | Remove People from List    |
+| `getprospect.lists.setContacts`     | Set People's Lists         |
+| `getprospect.lists.removeCompanies` | Remove Companies from List |
+| `getprospect.lists.setCompanies`    | Set Companies' Lists       |
+
+### jobs
+
+| Tool                                      | What it does              |
+| ----------------------------------------- | ------------------------- |
+| `getprospect.jobs.get`                    | Get Job                   |
+| `getprospect.exports.contacts`            | Export People             |
+| `getprospect.exports.companies`           | Export Companies          |
+| `getprospect.exports.get`                 | Get Export                |
+| `getprospect.enrichments.createContacts`  | Create People Enrichment  |
+| `getprospect.enrichments.createCompanies` | Create Company Enrichment |
+| `getprospect.enrichments.list`            | List Enrichments          |
+| `getprospect.enrichments.get`             | Get Enrichment            |
+| `getprospect.enrichments.cancel`          | Cancel Enrichment         |
+| `getprospect.enrichments.results`         | Enrichment Results        |
+
+### trash
+
+| Tool                        | What it does       |
+| --------------------------- | ------------------ |
+| `getprospect.trash.list`    | List Trash         |
+| `getprospect.trash.restore` | Restore from Trash |
+
+### webhooks
+
+| Tool                                | What it does          |
+| ----------------------------------- | --------------------- |
+| `getprospect.webhooks.list`         | List Webhooks         |
+| `getprospect.webhooks.create`       | Create Webhook        |
+| `getprospect.webhooks.get`          | Get Webhook           |
+| `getprospect.webhooks.update`       | Update Webhook        |
+| `getprospect.webhooks.delete`       | Delete Webhook        |
+| `getprospect.webhooks.deliveries`   | Webhook Deliveries    |
+| `getprospect.webhooks.rotateSecret` | Rotate Webhook Secret |
+| `getprospect.webhooks.test`         | Send Test Event       |
+
+### blocklist
+
+| Tool                                  | What it does           |
+| ------------------------------------- | ---------------------- |
+| `getprospect.blocklist.listContacts`  | List Blocked People    |
+| `getprospect.blocklist.addContacts`   | Block People           |
+| `getprospect.blocklist.removeContact` | Unblock Person         |
+| `getprospect.blocklist.listCompanies` | List Blocked Companies |
+| `getprospect.blocklist.addCompanies`  | Block Companies        |
+| `getprospect.blocklist.removeCompany` | Unblock Company        |
+
+### properties
+
+| Tool                               | What it does            |
+| ---------------------------------- | ----------------------- |
+| `getprospect.properties.list`      | List Custom Fields      |
+| `getprospect.properties.create`    | Create Custom Field     |
+| `getprospect.properties.update`    | Update Custom Field     |
+| `getprospect.properties.delete`    | Delete Custom Field     |
+| `getprospect.properties.values`    | Get Custom Field Values |
+| `getprospect.properties.setValues` | Set Custom Field Values |
 
 ## Resources
 
-| Resource      | URI                                 | Description                 |
-| ------------- | ----------------------------------- | --------------------------- |
-| Lists         | `getprospect://lists`               | All contact lists           |
-| List Contacts | `getprospect://lists/{id}/contacts` | Contacts in a specific list |
-| Properties    | `getprospect://properties`          | All workspace properties    |
+| URI                                 | Content                                                |
+| ----------------------------------- | ------------------------------------------------------ |
+| `getprospect://lists`               | People and company lists (first 100)                   |
+| `getprospect://properties`          | Custom fields                                          |
+| `getprospect://lists/{id}`          | One list; `id` has completion                          |
+| `getprospect://lists/{id}/contacts` | First 100 people of a people list; `id` has completion |
+| `getprospect://contacts/{id}`       | One person                                             |
+| `getprospect://companies/{id}`      | One company                                            |
+
+Reading a resource never spends credits.
 
 ## Prompts
 
-| Prompt           | Description                            |
-| ---------------- | -------------------------------------- |
-| `find-leads`     | Guided workflow for searching leads    |
-| `enrich-contact` | Guided workflow for contact enrichment |
-| `setup-api-key`  | Instructions for configuring API key   |
+| Prompt           | Job                                     |
+| ---------------- | --------------------------------------- |
+| `find-leads`     | Search for leads and save the good ones |
+| `enrich-contact` | Look up one person                      |
+| `verify-emails`  | Bulk verify a list of addresses         |
+| `export-list`    | Export a list to CSV or XLSX            |
+| `setup-api-key`  | Configure the API key                   |
 
 ## Development
 
@@ -149,15 +282,15 @@ pnpm inspect:dist
 
 ### Missing API Key
 
-If you see an authentication error, ensure `GETPROSPECT_API_KEY` is set correctly in your environment or MCP client configuration. You can generate a key at [GetProspect API settings](https://app.getprospect.com/settings/api).
+If you see an authentication error, ensure `GETPROSPECT_API_KEY` is set correctly in your environment or MCP client configuration. You can generate a key at [GetProspect API settings](https://app.getprospect.com/api).
 
 ### Insufficient Credits
 
-GetProspect operations like lead search and email finding consume credits. If requests fail with a credits error, check your remaining balance in the GetProspect dashboard and upgrade your plan if needed.
+Email finding, verification, saving people, exports and phone lookups spend credits or wallet money. `getprospect.account.credits` shows the balances.
 
 ### Rate Limiting
 
-The GetProspect API enforces rate limits. If you receive `429` responses, reduce the frequency of requests. The server will return the error details so you can retry after the indicated wait period.
+The API enforces rate limits. The server retries a 429 when the wait is 30 seconds or less and reports the `Retry-After` value otherwise. A request that spends credits is retried only after a 429. `getprospect.account.rateLimits` shows the current windows.
 
 ### Debugging with MCP Inspector
 

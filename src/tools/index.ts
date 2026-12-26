@@ -1,24 +1,43 @@
-/**
- * MCP Tools Registration
- *
- * Registers all available tools with the MCP server.
- */
+import type { McpServer } from "@modelcontextprotocol/server";
+import { accountTools } from "./account.js";
+import { blocklistTools } from "./blocklist.js";
+import { companyTools } from "./companies.js";
+import { contactTools } from "./contacts.js";
+import type { ToolDef } from "./define.js";
+import { emailTools } from "./email.js";
+import { jobTools } from "./jobs.js";
+import { listTools } from "./lists.js";
+import { propertyTools } from "./properties.js";
+import { searchTools } from "./search.js";
+import {
+  readToolOptions,
+  registerToolGroups,
+  type ToolOptions,
+} from "./toolsets.js";
+import { trashTools } from "./trash.js";
+import { verificationTools } from "./verifications.js";
+import { webhookTools } from "./webhooks.js";
 
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { registerValidateTool } from "./validate.js";
-import { registerEmailTools } from "./email.js";
-import { registerSearchTools } from "./search.js";
-import { registerContactTools } from "./contacts.js";
-import { registerCompanyTools } from "./companies.js";
-import { registerListTools } from "./lists.js";
-import { registerPropertyTools } from "./properties.js";
+/** Groups selectable with GETPROSPECT_TOOLSETS. The order fixes tools/list. */
+export const TOOL_GROUPS: Record<string, readonly ToolDef[]> = {
+  account: accountTools,
+  email: emailTools,
+  verifications: verificationTools,
+  search: searchTools,
+  contacts: contactTools,
+  companies: companyTools,
+  lists: listTools,
+  jobs: jobTools,
+  trash: trashTools,
+  webhooks: webhookTools,
+  blocklist: blocklistTools,
+  properties: propertyTools,
+};
+
+export function getToolOptions(): ToolOptions {
+  return readToolOptions(Object.keys(TOOL_GROUPS));
+}
 
 export function registerTools(server: McpServer): void {
-  registerValidateTool(server);
-  registerEmailTools(server);
-  registerSearchTools(server);
-  registerContactTools(server);
-  registerCompanyTools(server);
-  registerListTools(server);
-  registerPropertyTools(server);
+  registerToolGroups(server, TOOL_GROUPS, getToolOptions());
 }
