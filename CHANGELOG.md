@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-26
+
+Dependency release. Tools, resources and prompts are unchanged. `0.1.0` was tagged
+but never published to npm, so this is the first functional version there.
+
+### Changed
+
+- Updated runtime dependencies: `@modelcontextprotocol/sdk` 1.32.3, `express-rate-limit` 8.7.6, `helmet` 9.0.0 and `dotenv` 18.0.10.
+- Updated development tooling, including TypeScript 6, Vitest 5 and ESLint 10.17, and the pinned GitHub Actions.
+
+### Security
+
+- Refreshed the lockfile to resolve a critical and two high advisories in `cross-spawn` (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f) and a low advisory in `hono` (GHSA-fchq-xxfc-3c5m). `pnpm audit` reports no known vulnerabilities.
+
 ## [0.1.0] - Unreleased
 
 First functional release. The previously published `0.0.0` was a name
@@ -39,4 +53,5 @@ placeholder without a `bin` entry, so `npx getprospect-mcp` did not work.
   `express-rate-limit` 8.7, `helmet` 8.3.
 - Requires Node.js 22 or later.
 
+[0.2.0]: https://github.com/jacob-hartmann/getprospect-mcp/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jacob-hartmann/getprospect-mcp/releases/tag/v0.1.0
