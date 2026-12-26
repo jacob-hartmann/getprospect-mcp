@@ -1,0 +1,3088 @@
+{
+  "GET /v2/people/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "64f1a2b3c4d5e6f7a8b9c0d1",
+        "full_name": "Emily Carter",
+        "first_name": "Emily",
+        "last_name": "Carter",
+        "email": {
+          "status": "valid",
+          "address": "jane.doe@example.com",
+          "domain": "intercom.com",
+          "domain_status": null,
+          "provider": "google.com",
+          "verified_at": "2026-06-18T09:12:44.000Z",
+          "checked_at": "2026-06-18T09:12:44.000Z",
+          "revealed": true
+        },
+        "mobile_phone": {
+          "status": "not_requested",
+          "number": null,
+          "numbers": [],
+          "type": null,
+          "revealed": false,
+          "checked_at": null
+        },
+        "location": {
+          "city": "San Francisco",
+          "state": "California",
+          "state_code": "CA",
+          "country": "United States",
+          "country_code": "US",
+          "time_zone": "America/Los_Angeles",
+          "time_zone_offset": -7
+        },
+        "linkedin_url": "https://www.linkedin.com/in/emily-carter-sample/",
+        "linkedin_id": 712345678,
+        "followers": 1240,
+        "primary_position": {
+          "job_title": "Senior Product Marketing Manager",
+          "normalized_job_title": "Product Marketing Manager",
+          "seniority": "Manager",
+          "departments": ["Marketing"],
+          "start_date": "2024-11",
+          "company": {
+            "id": "64f1a2b3c4d5e6f7a8b9c0d2",
+            "name": "Intercom",
+            "description": "Intercom is a customer service platform that helps businesses talk to customers.",
+            "logo": "https://logos.getprospect.com/64f1a2b3c4d5e6f7a8b9c0d2.jpg",
+            "website": "intercom.com",
+            "email": {
+              "status": "valid",
+              "address": "jane.doe@example.com",
+              "domain": "intercom.com",
+              "domain_status": null,
+              "provider": "google.com",
+              "verified_at": "2026-06-18T09:12:44.000Z",
+              "checked_at": "2026-06-18T09:12:44.000Z",
+              "revealed": true
+            },
+            "linkedin_url": "https://www.linkedin.com/company/intercom-inc-/",
+            "social_networks": {
+              "linkedin_url": "https://www.linkedin.com/company/intercom/",
+              "facebook_url": "https://www.facebook.com/intercom",
+              "twitter_url": "https://x.com/intercom",
+              "instagram_url": "https://www.instagram.com/intercom",
+              "youtube_url": "https://www.youtube.com/@intercom",
+              "tiktok_url": null,
+              "crunchbase_url": "https://www.crunchbase.com/organization/intercom",
+              "github_url": null,
+              "pinterest_url": null
+            },
+            "industry": "Software Development",
+            "keywords": ["customer messaging"],
+            "naics_codes": [511210],
+            "ai_industries": ["Software and IT"],
+            "type": "Privately Held",
+            "business_type": "B2B",
+            "revenue_stream": "Subscriptions / Recurring",
+            "founded": 2011,
+            "employee_count": 900,
+            "employee_range": "501-1000",
+            "location": {
+              "city": "San Francisco",
+              "state": "California",
+              "state_code": "CA",
+              "country": "United States",
+              "country_code": "US",
+              "raw_address": "55 2nd St, San Francisco, CA 94105"
+            },
+            "other_locations": [
+              {
+                "city": "Dublin",
+                "state": null,
+                "state_code": null,
+                "country": "Ireland",
+                "country_code": "IE",
+                "raw_address": "2 Dockland Central, Dublin, Ireland"
+              }
+            ],
+            "technologies": [
+              {
+                "id": "3421",
+                "name": "Intercom",
+                "icon_url": "https://cdn.jsdelivr.net/gh/enthec/webappanalyzer@eea872af449e207e055398f7369d11ee48c8ea03/src/images/icons/Intercom.svg",
+                "website": "https://www.intercom.com",
+                "categories": [{ "id": "53", "name": "CRM" }]
+              }
+            ],
+            "technologies_checked_at": "2026-10-09T12:00:00.000Z"
+          },
+          "position_index": 0,
+          "id": "64f1a2b3c4d5e6f7a8b9c0e1"
+        },
+        "other_positions": [],
+        "saved": {
+          "id": null,
+          "saved_at": "2026-05-02T11:20:00.000Z",
+          "lists": [
+            {
+              "id": "64f1a2b3c4d5e6f7a8b9c0f1",
+              "name": "SaaS Marketing Leaders",
+              "created_at": "2026-04-01T08:00:00.000Z"
+            }
+          ]
+        }
+      },
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "matched_by": "id"
+      }
+    }
+  },
+  "PATCH /v2/people/{id}/edits": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "64f1a2b3c4d5e6f7a8b9c0d1",
+        "edits": { "first_name": "Em" }
+      },
+      "metadata": { "timestamp": "2026-10-08T09:30:00.000Z" }
+    }
+  },
+  "POST /v2/people/bulk-enrich": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "matched": [
+          {
+            "identifier": "row-1",
+            "matched_by": "linkedin_url",
+            "person": {
+              "id": "64f1a2b3c4d5e6f7a8b9c0d1",
+              "full_name": "Emily Carter",
+              "first_name": "Emily",
+              "last_name": "Carter",
+              "email": {
+                "status": "valid",
+                "address": "jane.doe@example.com",
+                "domain": "intercom.com",
+                "domain_status": null,
+                "provider": "google.com",
+                "verified_at": "2026-06-18T09:12:44.000Z",
+                "checked_at": "2026-06-18T09:12:44.000Z",
+                "revealed": true
+              },
+              "mobile_phone": {
+                "status": "not_requested",
+                "number": null,
+                "numbers": [],
+                "type": null,
+                "revealed": false,
+                "checked_at": null
+              },
+              "location": {
+                "city": "San Francisco",
+                "state": "California",
+                "state_code": "CA",
+                "country": "United States",
+                "country_code": "US",
+                "time_zone": "America/Los_Angeles",
+                "time_zone_offset": -7
+              },
+              "linkedin_url": "https://www.linkedin.com/in/emily-carter-sample/",
+              "linkedin_id": 712345678,
+              "followers": 1240,
+              "primary_position": {
+                "job_title": "Senior Product Marketing Manager",
+                "normalized_job_title": "Product Marketing Manager",
+                "seniority": "Manager",
+                "departments": ["Marketing"],
+                "start_date": "2024-11",
+                "company": {
+                  "id": "64f1a2b3c4d5e6f7a8b9c0d2",
+                  "name": "Intercom",
+                  "description": "Intercom is a customer service platform that helps businesses talk to customers.",
+                  "logo": "https://logos.getprospect.com/64f1a2b3c4d5e6f7a8b9c0d2.jpg",
+                  "website": "intercom.com",
+                  "email": {
+                    "status": "valid",
+                    "address": "jane.doe@example.com",
+                    "domain": "intercom.com",
+                    "domain_status": null,
+                    "provider": "google.com",
+                    "verified_at": "2026-06-18T09:12:44.000Z",
+                    "checked_at": "2026-06-18T09:12:44.000Z",
+                    "revealed": true
+                  },
+                  "linkedin_url": "https://www.linkedin.com/company/intercom-inc-/",
+                  "social_networks": {
+                    "linkedin_url": "https://www.linkedin.com/company/intercom/",
+                    "facebook_url": "https://www.facebook.com/intercom",
+                    "twitter_url": "https://x.com/intercom",
+                    "instagram_url": "https://www.instagram.com/intercom",
+                    "youtube_url": "https://www.youtube.com/@intercom",
+                    "tiktok_url": null,
+                    "crunchbase_url": "https://www.crunchbase.com/organization/intercom",
+                    "github_url": null,
+                    "pinterest_url": null
+                  },
+                  "industry": "Software Development",
+                  "keywords": ["customer messaging"],
+                  "naics_codes": [511210],
+                  "ai_industries": ["Software and IT"],
+                  "type": "Privately Held",
+                  "business_type": "B2B",
+                  "revenue_stream": "Subscriptions / Recurring",
+                  "founded": 2011,
+                  "employee_count": 900,
+                  "employee_range": "501-1000",
+                  "location": {
+                    "city": "San Francisco",
+                    "state": "California",
+                    "state_code": "CA",
+                    "country": "United States",
+                    "country_code": "US",
+                    "raw_address": "55 2nd St, San Francisco, CA 94105"
+                  },
+                  "other_locations": [
+                    {
+                      "city": "Dublin",
+                      "state": null,
+                      "state_code": null,
+                      "country": "Ireland",
+                      "country_code": "IE",
+                      "raw_address": "2 Dockland Central, Dublin, Ireland"
+                    }
+                  ]
+                },
+                "position_index": 0,
+                "id": "64f1a2b3c4d5e6f7a8b9c0e1"
+              },
+              "other_positions": [],
+              "saved": {
+                "id": null,
+                "saved_at": "2026-05-02T11:20:00.000Z",
+                "lists": [
+                  {
+                    "id": "64f1a2b3c4d5e6f7a8b9c0f1",
+                    "name": "SaaS Marketing Leaders",
+                    "created_at": "2026-04-01T08:00:00.000Z"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "not_matched": [
+          { "identifier": "row-2", "attempted": ["linkedin_url"] }
+        ],
+        "invalid": [
+          {
+            "identifier": "row-3",
+            "reason": "All provided lookup fields are invalid: name_and_company (name_and_company requires first_name and last_name). Expected at least one valid: id, linkedin_id, linkedin_url, email, first_name+last_name+company_domain/company_name.",
+            "skipped": [
+              {
+                "field": "name_and_company",
+                "reason": "name_and_company requires first_name and last_name"
+              }
+            ]
+          }
+        ]
+      },
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "total": 3,
+        "matched_count": 1,
+        "not_matched_count": 1,
+        "invalid_count": 1,
+        "emails_revealed": 0,
+        "phones_revealed": 0
+      }
+    }
+  },
+  "POST /v2/people/calculate-credits": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "requested": 2,
+        "savable": 1,
+        "not_matched": 1,
+        "invalid": 0,
+        "emails": {
+          "to_charge": 1,
+          "already_owned": 0,
+          "without_email": 0,
+          "edited": 0
+        },
+        "credits_needed": 1,
+        "credits_available": 500,
+        "enough_credits": true,
+        "truncated": false,
+        "estimate": false,
+        "sample_size": null
+      },
+      "metadata": { "timestamp": "2026-10-08T09:30:00.000Z" }
+    }
+  },
+  "POST /v2/people/count": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "total": 412305,
+        "groups": {
+          "country": {
+            "values": [
+              { "value": "US", "name": "United States", "count": 181220 }
+            ],
+            "unknown": 1204
+          },
+          "seniority": {
+            "values": [{ "value": "Director", "count": 151870 }],
+            "unknown": 0
+          }
+        }
+      },
+      "metadata": {
+        "timestamp": "2026-11-04T18:00:00.000Z",
+        "counted_at": "2026-11-04T17:41:12.000Z"
+      }
+    }
+  },
+  "POST /v2/people/enrich": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "64f1a2b3c4d5e6f7a8b9c0d1",
+        "full_name": "Emily Carter",
+        "first_name": "Emily",
+        "last_name": "Carter",
+        "email": {
+          "status": "valid",
+          "address": "jane.doe@example.com",
+          "domain": "intercom.com",
+          "domain_status": null,
+          "provider": "google.com",
+          "verified_at": "2026-06-18T09:12:44.000Z",
+          "checked_at": "2026-06-18T09:12:44.000Z",
+          "revealed": true
+        },
+        "mobile_phone": {
+          "status": "not_requested",
+          "number": null,
+          "numbers": [],
+          "type": null,
+          "revealed": false,
+          "checked_at": null
+        },
+        "location": {
+          "city": "San Francisco",
+          "state": "California",
+          "state_code": "CA",
+          "country": "United States",
+          "country_code": "US",
+          "time_zone": "America/Los_Angeles",
+          "time_zone_offset": -7
+        },
+        "linkedin_url": "https://www.linkedin.com/in/emily-carter-sample/",
+        "linkedin_id": 712345678,
+        "followers": 1240,
+        "primary_position": {
+          "job_title": "Senior Product Marketing Manager",
+          "normalized_job_title": "Product Marketing Manager",
+          "seniority": "Manager",
+          "departments": ["Marketing"],
+          "start_date": "2024-11",
+          "company": {
+            "id": "64f1a2b3c4d5e6f7a8b9c0d2",
+            "name": "Intercom",
+            "description": "Intercom is a customer service platform that helps businesses talk to customers.",
+            "logo": "https://logos.getprospect.com/64f1a2b3c4d5e6f7a8b9c0d2.jpg",
+            "website": "intercom.com",
+            "email": {
+              "status": "valid",
+              "address": "jane.doe@example.com",
+              "domain": "intercom.com",
+              "domain_status": null,
+              "provider": "google.com",
+              "verified_at": "2026-06-18T09:12:44.000Z",
+              "checked_at": "2026-06-18T09:12:44.000Z",
+              "revealed": true
+            },
+            "linkedin_url": "https://www.linkedin.com/company/intercom-inc-/",
+            "social_networks": {
+              "linkedin_url": "https://www.linkedin.com/company/intercom/",
+              "facebook_url": "https://www.facebook.com/intercom",
+              "twitter_url": "https://x.com/intercom",
+              "instagram_url": "https://www.instagram.com/intercom",
+              "youtube_url": "https://www.youtube.com/@intercom",
+              "tiktok_url": null,
+              "crunchbase_url": "https://www.crunchbase.com/organization/intercom",
+              "github_url": null,
+              "pinterest_url": null
+            },
+            "industry": "Software Development",
+            "keywords": ["customer messaging"],
+            "naics_codes": [511210],
+            "ai_industries": ["Software and IT"],
+            "type": "Privately Held",
+            "business_type": "B2B",
+            "revenue_stream": "Subscriptions / Recurring",
+            "founded": 2011,
+            "employee_count": 900,
+            "employee_range": "501-1000",
+            "location": {
+              "city": "San Francisco",
+              "state": "California",
+              "state_code": "CA",
+              "country": "United States",
+              "country_code": "US",
+              "raw_address": "55 2nd St, San Francisco, CA 94105"
+            },
+            "other_locations": [
+              {
+                "city": "Dublin",
+                "state": null,
+                "state_code": null,
+                "country": "Ireland",
+                "country_code": "IE",
+                "raw_address": "2 Dockland Central, Dublin, Ireland"
+              }
+            ],
+            "technologies": [
+              {
+                "id": "3421",
+                "name": "Intercom",
+                "icon_url": "https://cdn.jsdelivr.net/gh/enthec/webappanalyzer@eea872af449e207e055398f7369d11ee48c8ea03/src/images/icons/Intercom.svg",
+                "website": "https://www.intercom.com",
+                "categories": [{ "id": "53", "name": "CRM" }]
+              }
+            ],
+            "technologies_checked_at": "2026-10-09T12:00:00.000Z"
+          },
+          "position_index": 0,
+          "id": "64f1a2b3c4d5e6f7a8b9c0e1"
+        },
+        "other_positions": [],
+        "saved": {
+          "id": null,
+          "saved_at": "2026-05-02T11:20:00.000Z",
+          "lists": [
+            {
+              "id": "64f1a2b3c4d5e6f7a8b9c0f1",
+              "name": "SaaS Marketing Leaders",
+              "created_at": "2026-04-01T08:00:00.000Z"
+            }
+          ]
+        }
+      },
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "matched_by": "linkedin_url"
+      }
+    }
+  },
+  "POST /v2/people/save": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "saved": [
+          {
+            "identifier": "64f1a2b3c4d5e6f7a8b9c0d1",
+            "id": "64f1a2b3c4d5e6f7a8b9c0d1",
+            "matched_by": "id",
+            "list_ids": ["64f1a2b3c4d5e6f7a8b9c0f1"],
+            "saved_at": "2026-10-08T09:30:00.000Z",
+            "email": {
+              "status": "valid",
+              "address": "jane.doe@example.com",
+              "revealed": true
+            }
+          }
+        ],
+        "not_matched": [
+          { "identifier": "row-2", "attempted": ["linkedin_url"] }
+        ],
+        "invalid": [],
+        "failed": []
+      },
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "credits": {
+          "email_search": 499,
+          "email_verification": 100,
+          "reset_at": "2026-11-01T00:00:00.000Z"
+        },
+        "total": 2,
+        "saved_count": 1,
+        "not_matched_count": 1,
+        "invalid_count": 0,
+        "failed_count": 0
+      }
+    }
+  },
+  "POST /v2/people/search": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "64f1a2b3c4d5e6f7a8b9c0d1",
+          "full_name": "Emily Carter",
+          "first_name": "Emily",
+          "last_name": "Carter",
+          "email": {
+            "status": "valid",
+            "address": "jane.doe@example.com",
+            "domain": "intercom.com",
+            "domain_status": null,
+            "provider": "google.com",
+            "verified_at": "2026-06-18T09:12:44.000Z",
+            "checked_at": "2026-06-18T09:12:44.000Z",
+            "revealed": true
+          },
+          "mobile_phone": {
+            "status": "not_requested",
+            "number": null,
+            "numbers": [],
+            "type": null,
+            "revealed": false,
+            "checked_at": null
+          },
+          "location": {
+            "city": "San Francisco",
+            "state": "California",
+            "state_code": "CA",
+            "country": "United States",
+            "country_code": "US",
+            "time_zone": "America/Los_Angeles",
+            "time_zone_offset": -7
+          },
+          "linkedin_url": "https://www.linkedin.com/in/emily-carter-sample/",
+          "linkedin_id": 712345678,
+          "followers": 1240,
+          "primary_position": {
+            "job_title": "Senior Product Marketing Manager",
+            "normalized_job_title": "Product Marketing Manager",
+            "seniority": "Manager",
+            "departments": ["Marketing"],
+            "start_date": "2024-11",
+            "company": {
+              "id": "64f1a2b3c4d5e6f7a8b9c0d2",
+              "name": "Intercom",
+              "logo": "https://logos.getprospect.com/64f1a2b3c4d5e6f7a8b9c0d2.jpg",
+              "website": "intercom.com",
+              "linkedin_url": "https://www.linkedin.com/company/intercom-inc-/",
+              "social_networks": {
+                "linkedin_url": "https://www.linkedin.com/company/intercom/",
+                "facebook_url": "https://www.facebook.com/intercom",
+                "twitter_url": "https://x.com/intercom",
+                "instagram_url": "https://www.instagram.com/intercom",
+                "youtube_url": "https://www.youtube.com/@intercom",
+                "tiktok_url": null,
+                "crunchbase_url": "https://www.crunchbase.com/organization/intercom",
+                "github_url": null,
+                "pinterest_url": null
+              },
+              "industry": "Software Development",
+              "keywords": ["customer messaging"],
+              "ai_industries": ["Software and IT"],
+              "type": "Privately Held",
+              "business_type": "B2B",
+              "revenue_stream": "Subscriptions / Recurring",
+              "founded": 2011,
+              "employee_count": 900,
+              "employee_range": "501-1000",
+              "location": {
+                "city": "San Francisco",
+                "state": "California",
+                "state_code": "CA",
+                "country": "United States",
+                "country_code": "US",
+                "raw_address": "55 2nd St, San Francisco, CA 94105"
+              },
+              "other_locations": [
+                {
+                  "city": "Dublin",
+                  "state": null,
+                  "state_code": null,
+                  "country": "Ireland",
+                  "country_code": "IE",
+                  "raw_address": "2 Dockland Central, Dublin, Ireland"
+                }
+              ]
+            },
+            "position_index": 0,
+            "id": "64f1a2b3c4d5e6f7a8b9c0e1"
+          },
+          "saved": {
+            "id": null,
+            "saved_at": "2026-05-02T11:20:00.000Z",
+            "lists": [
+              {
+                "id": "64f1a2b3c4d5e6f7a8b9c0f1",
+                "name": "SaaS Marketing Leaders",
+                "created_at": "2026-04-01T08:00:00.000Z"
+              }
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "sort_by": "followers",
+        "sort_direction": "desc",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "total_pages": 1,
+          "max_page": 1000,
+          "truncated": false,
+          "total_count": 1,
+          "total_is_estimate": false
+        },
+        "emails_revealed": 0,
+        "phones_revealed": 0
+      }
+    }
+  },
+  "POST /v2/phone/find": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "status": "found",
+        "number": "+15550100000",
+        "numbers": ["+15550100000"],
+        "type": "mobile",
+        "person": {
+          "id": "64f1a2b3c4d5e6f7a8b9c0d1",
+          "full_name": "Emily Carter",
+          "first_name": "Emily",
+          "last_name": "Carter",
+          "email": {
+            "status": "valid",
+            "address": "jane.doe@example.com",
+            "domain": "intercom.com",
+            "domain_status": null,
+            "provider": "google.com",
+            "verified_at": "2026-06-18T09:12:44.000Z",
+            "checked_at": "2026-06-18T09:12:44.000Z",
+            "revealed": true
+          },
+          "mobile_phone": {
+            "status": "found",
+            "number": "+15550100000",
+            "numbers": ["+15550100000"],
+            "type": "mobile",
+            "revealed": true,
+            "checked_at": "2026-11-24T09:30:00.000Z"
+          },
+          "location": {
+            "city": "San Francisco",
+            "state": "California",
+            "state_code": "CA",
+            "country": "United States",
+            "country_code": "US",
+            "time_zone": "America/Los_Angeles",
+            "time_zone_offset": -7
+          },
+          "linkedin_url": "https://www.linkedin.com/in/emily-carter-sample/",
+          "linkedin_id": 712345678,
+          "followers": 1240,
+          "primary_position": {
+            "job_title": "Senior Product Marketing Manager",
+            "normalized_job_title": "Product Marketing Manager",
+            "seniority": "Manager",
+            "departments": ["Marketing"],
+            "start_date": "2024-11",
+            "company": {
+              "id": "64f1a2b3c4d5e6f7a8b9c0d2",
+              "name": "Intercom",
+              "description": "Intercom is a customer service platform that helps businesses talk to customers.",
+              "logo": "https://logos.getprospect.com/64f1a2b3c4d5e6f7a8b9c0d2.jpg",
+              "website": "intercom.com",
+              "email": {
+                "status": "valid",
+                "address": "jane.doe@example.com",
+                "domain": "intercom.com",
+                "domain_status": null,
+                "provider": "google.com",
+                "verified_at": "2026-06-18T09:12:44.000Z",
+                "checked_at": "2026-06-18T09:12:44.000Z",
+                "revealed": true
+              },
+              "linkedin_url": "https://www.linkedin.com/company/intercom-inc-/",
+              "social_networks": {
+                "linkedin_url": "https://www.linkedin.com/company/intercom/",
+                "facebook_url": "https://www.facebook.com/intercom",
+                "twitter_url": "https://x.com/intercom",
+                "instagram_url": "https://www.instagram.com/intercom",
+                "youtube_url": "https://www.youtube.com/@intercom",
+                "tiktok_url": null,
+                "crunchbase_url": "https://www.crunchbase.com/organization/intercom",
+                "github_url": null,
+                "pinterest_url": null
+              },
+              "industry": "Software Development",
+              "keywords": ["customer messaging"],
+              "naics_codes": [511210],
+              "ai_industries": ["Software and IT"],
+              "type": "Privately Held",
+              "business_type": "B2B",
+              "revenue_stream": "Subscriptions / Recurring",
+              "founded": 2011,
+              "employee_count": 900,
+              "employee_range": "501-1000",
+              "location": {
+                "city": "San Francisco",
+                "state": "California",
+                "state_code": "CA",
+                "country": "United States",
+                "country_code": "US",
+                "raw_address": "55 2nd St, San Francisco, CA 94105"
+              },
+              "other_locations": [
+                {
+                  "city": "Dublin",
+                  "state": null,
+                  "state_code": null,
+                  "country": "Ireland",
+                  "country_code": "IE",
+                  "raw_address": "2 Dockland Central, Dublin, Ireland"
+                }
+              ],
+              "technologies": [
+                {
+                  "id": "3421",
+                  "name": "Intercom",
+                  "icon_url": "https://cdn.jsdelivr.net/gh/enthec/webappanalyzer@eea872af449e207e055398f7369d11ee48c8ea03/src/images/icons/Intercom.svg",
+                  "website": "https://www.intercom.com",
+                  "categories": [{ "id": "53", "name": "CRM" }]
+                }
+              ],
+              "technologies_checked_at": "2026-10-09T12:00:00.000Z"
+            },
+            "position_index": 0,
+            "id": "64f1a2b3c4d5e6f7a8b9c0e1"
+          },
+          "other_positions": [],
+          "saved": {
+            "id": null,
+            "saved_at": "2026-05-02T11:20:00.000Z",
+            "lists": [
+              {
+                "id": "64f1a2b3c4d5e6f7a8b9c0f1",
+                "name": "SaaS Marketing Leaders",
+                "created_at": "2026-04-01T08:00:00.000Z"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "timestamp": "2026-11-24T09:30:00.000Z",
+        "matched_by": "linkedin_url"
+      }
+    }
+  },
+  "GET /v2/companies/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "696fb12757da999990585cfd",
+        "name": "Intercom",
+        "description": "The AI customer service company.",
+        "logo": "https://logos.getprospect.com/ecb5a93f5fb0f0718eaf4f75634c3cf5.jpg",
+        "website": "intercom.com",
+        "email": { "domain": "intercom.com", "provider": null },
+        "linkedin_url": "https://www.linkedin.com/company/intercom/",
+        "linkedin_id": 2491343,
+        "social_networks": {
+          "linkedin_url": "https://www.linkedin.com/company/intercom/",
+          "facebook_url": "https://www.facebook.com/intercom",
+          "twitter_url": "https://x.com/intercom",
+          "instagram_url": "https://www.instagram.com/intercom",
+          "youtube_url": "https://www.youtube.com/@intercom",
+          "tiktok_url": null,
+          "crunchbase_url": "https://www.crunchbase.com/organization/intercom",
+          "github_url": null,
+          "pinterest_url": null
+        },
+        "industry": "Software Development",
+        "keywords": ["Customer Support"],
+        "naics_codes": [513210],
+        "ai_industries": ["Software and IT"],
+        "type": "Privately Held",
+        "business_type": "B2B",
+        "revenue_stream": "Subscriptions / Recurring",
+        "founded": 2011,
+        "employee_count": 1800,
+        "employee_range": "1001-5000",
+        "location": {
+          "city": "San Francisco",
+          "state": "California",
+          "state_code": "CA",
+          "country": "United States",
+          "country_code": "US",
+          "raw_address": "55 2nd Street, 4th Floor, San Francisco, California 94105, US"
+        },
+        "other_locations": [
+          {
+            "city": "Dublin",
+            "state": "Leinster",
+            "state_code": "L",
+            "country": "Ireland",
+            "country_code": "IE",
+            "raw_address": null
+          }
+        ],
+        "saved": {
+          "id": null,
+          "saved_at": "2026-09-14T08:03:51.000Z",
+          "list_ids": ["66f2c1d0a1b2c3d4e5f60718"],
+          "lists": [
+            {
+              "id": "66f2c1d0a1b2c3d4e5f60718",
+              "name": "Target accounts",
+              "created_at": "2026-09-01T10:00:00.000Z"
+            }
+          ]
+        },
+        "technologies": [
+          {
+            "id": "3421",
+            "name": "Intercom",
+            "icon_url": "https://cdn.jsdelivr.net/gh/enthec/webappanalyzer@eea872af449e207e055398f7369d11ee48c8ea03/src/images/icons/Intercom.svg",
+            "website": "https://www.intercom.com",
+            "categories": [{ "id": "53", "name": "CRM" }]
+          }
+        ],
+        "technologies_checked_at": "2026-10-09T12:00:00.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-02T12:27:10.726Z" }
+    }
+  },
+  "PATCH /v2/companies/{id}/edits": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "696fb12757da999990585cfd",
+        "edits": { "name": "Intercom (EMEA)" }
+      },
+      "metadata": { "timestamp": "2026-10-02T12:27:10.726Z" }
+    }
+  },
+  "POST /v2/companies/bulk-enrich": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "matched": [
+          {
+            "identifier": "acct-1",
+            "matched_by": "domain",
+            "company": {
+              "id": "696fb12757da999990585cfd",
+              "name": "Intercom",
+              "description": "The AI customer service company.",
+              "logo": "https://logos.getprospect.com/ecb5a93f5fb0f0718eaf4f75634c3cf5.jpg",
+              "website": "intercom.com",
+              "email": { "domain": "intercom.com", "provider": null },
+              "linkedin_url": "https://www.linkedin.com/company/intercom/",
+              "linkedin_id": 2491343,
+              "social_networks": {
+                "linkedin_url": "https://www.linkedin.com/company/intercom/",
+                "facebook_url": "https://www.facebook.com/intercom",
+                "twitter_url": "https://x.com/intercom",
+                "instagram_url": "https://www.instagram.com/intercom",
+                "youtube_url": "https://www.youtube.com/@intercom",
+                "tiktok_url": null,
+                "crunchbase_url": "https://www.crunchbase.com/organization/intercom",
+                "github_url": null,
+                "pinterest_url": null
+              },
+              "industry": "Software Development",
+              "keywords": ["Customer Support"],
+              "naics_codes": [513210],
+              "ai_industries": ["Software and IT"],
+              "type": "Privately Held",
+              "business_type": "B2B",
+              "revenue_stream": "Subscriptions / Recurring",
+              "founded": 2011,
+              "employee_count": 1800,
+              "employee_range": "1001-5000",
+              "location": {
+                "city": "San Francisco",
+                "state": "California",
+                "state_code": "CA",
+                "country": "United States",
+                "country_code": "US",
+                "raw_address": "55 2nd Street, 4th Floor, San Francisco, California 94105, US"
+              },
+              "other_locations": [
+                {
+                  "city": "Dublin",
+                  "state": "Leinster",
+                  "state_code": "L",
+                  "country": "Ireland",
+                  "country_code": "IE",
+                  "raw_address": null
+                }
+              ],
+              "saved": null
+            }
+          }
+        ],
+        "not_matched": [{ "identifier": "acct-2", "attempted": ["domain"] }],
+        "invalid": [
+          {
+            "identifier": "acct-3",
+            "reason": "No lookup fields provided. Expected one of: id, linkedin_id, linkedin_url, domain, name."
+          }
+        ]
+      },
+      "metadata": {
+        "timestamp": "2026-10-02T12:27:10.726Z",
+        "total": 3,
+        "matched_count": 1,
+        "not_matched_count": 1,
+        "invalid_count": 1
+      }
+    }
+  },
+  "POST /v2/companies/enrich": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "696fb12757da999990585cfd",
+        "name": "Intercom",
+        "description": "The AI customer service company.",
+        "logo": "https://logos.getprospect.com/ecb5a93f5fb0f0718eaf4f75634c3cf5.jpg",
+        "website": "intercom.com",
+        "email": { "domain": "intercom.com", "provider": null },
+        "linkedin_url": "https://www.linkedin.com/company/intercom/",
+        "linkedin_id": 2491343,
+        "social_networks": {
+          "linkedin_url": "https://www.linkedin.com/company/intercom/",
+          "facebook_url": "https://www.facebook.com/intercom",
+          "twitter_url": "https://x.com/intercom",
+          "instagram_url": "https://www.instagram.com/intercom",
+          "youtube_url": "https://www.youtube.com/@intercom",
+          "tiktok_url": null,
+          "crunchbase_url": "https://www.crunchbase.com/organization/intercom",
+          "github_url": null,
+          "pinterest_url": null
+        },
+        "industry": "Software Development",
+        "keywords": ["Customer Support"],
+        "naics_codes": [513210],
+        "ai_industries": ["Software and IT"],
+        "type": "Privately Held",
+        "business_type": "B2B",
+        "revenue_stream": "Subscriptions / Recurring",
+        "founded": 2011,
+        "employee_count": 1800,
+        "employee_range": "1001-5000",
+        "location": {
+          "city": "San Francisco",
+          "state": "California",
+          "state_code": "CA",
+          "country": "United States",
+          "country_code": "US",
+          "raw_address": "55 2nd Street, 4th Floor, San Francisco, California 94105, US"
+        },
+        "other_locations": [
+          {
+            "city": "Dublin",
+            "state": "Leinster",
+            "state_code": "L",
+            "country": "Ireland",
+            "country_code": "IE",
+            "raw_address": null
+          }
+        ],
+        "saved": null,
+        "technologies": [
+          {
+            "id": "3421",
+            "name": "Intercom",
+            "icon_url": "https://cdn.jsdelivr.net/gh/enthec/webappanalyzer@eea872af449e207e055398f7369d11ee48c8ea03/src/images/icons/Intercom.svg",
+            "website": "https://www.intercom.com",
+            "categories": [{ "id": "53", "name": "CRM" }]
+          }
+        ],
+        "technologies_checked_at": "2026-10-09T12:00:00.000Z"
+      },
+      "metadata": {
+        "timestamp": "2026-10-02T12:27:10.726Z",
+        "matched_by": "domain"
+      }
+    }
+  },
+  "POST /v2/companies/save": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "saved": [
+          {
+            "identifier": "crm-17",
+            "id": "696fb12757da999990585cfd",
+            "matched_by": "domain",
+            "list_ids": [],
+            "all_list_ids": ["66f2c1d0a1b2c3d4e5f60718"],
+            "saved_at": "2026-09-14T08:03:51.000Z"
+          }
+        ],
+        "not_matched": [
+          { "identifier": "crm-18", "attempted": ["linkedin_url"] }
+        ],
+        "invalid": [
+          {
+            "identifier": "crm-19",
+            "reason": "name is not a save identifier: resolve the company with companies_enrich first and save its id.",
+            "skipped": ["name"]
+          }
+        ],
+        "failed": []
+      },
+      "metadata": {
+        "timestamp": "2026-10-02T12:27:10.726Z",
+        "total": 3,
+        "saved_count": 1,
+        "not_matched_count": 1,
+        "invalid_count": 1,
+        "failed_count": 0,
+        "credits": null
+      }
+    }
+  },
+  "POST /v2/companies/search": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "696fb12757da999990585cfd",
+          "name": "Intercom",
+          "description": "The AI customer service company.",
+          "logo": "https://logos.getprospect.com/ecb5a93f5fb0f0718eaf4f75634c3cf5.jpg",
+          "website": "intercom.com",
+          "email": { "domain": "intercom.com", "provider": null },
+          "linkedin_url": "https://www.linkedin.com/company/intercom/",
+          "linkedin_id": 2491343,
+          "social_networks": {
+            "linkedin_url": "https://www.linkedin.com/company/intercom/",
+            "facebook_url": "https://www.facebook.com/intercom",
+            "twitter_url": "https://x.com/intercom",
+            "instagram_url": "https://www.instagram.com/intercom",
+            "youtube_url": "https://www.youtube.com/@intercom",
+            "tiktok_url": null,
+            "crunchbase_url": "https://www.crunchbase.com/organization/intercom",
+            "github_url": null,
+            "pinterest_url": null
+          },
+          "industry": "Software Development",
+          "keywords": ["Customer Support"],
+          "naics_codes": [513210],
+          "ai_industries": ["Software and IT"],
+          "type": "Privately Held",
+          "business_type": "B2B",
+          "revenue_stream": "Subscriptions / Recurring",
+          "founded": 2011,
+          "employee_count": 1800,
+          "employee_range": "1001-5000",
+          "location": {
+            "city": "San Francisco",
+            "state": "California",
+            "state_code": "CA",
+            "country": "United States",
+            "country_code": "US",
+            "raw_address": "55 2nd Street, 4th Floor, San Francisco, California 94105, US"
+          },
+          "other_locations": [
+            {
+              "city": "Dublin",
+              "state": "Leinster",
+              "state_code": "L",
+              "country": "Ireland",
+              "country_code": "IE",
+              "raw_address": null
+            }
+          ],
+          "saved": null
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-02T12:27:10.726Z",
+        "sort_by": "company_employee_count",
+        "sort_direction": "desc",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "total_pages": 56,
+          "max_page": 1000,
+          "truncated": false,
+          "total_count": 1397
+        }
+      }
+    }
+  },
+  "GET /v2/email-finder": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "email": "jane.doe@example.com",
+        "status": "valid",
+        "account": "emily.carter.sample",
+        "domain": "intercom.com",
+        "domain_status": "valid",
+        "smtp_provider": "aspmx.l.google.com",
+        "free_email": false
+      },
+      "metadata": {
+        "timestamp": "2026-10-08T14:07:55.000Z",
+        "credits": {
+          "email_search": 482,
+          "email_verification": 499,
+          "reset_at": "2026-11-01T00:00:00.000Z"
+        }
+      }
+    }
+  },
+  "GET /v2/email-verifications": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "6703f1c2a9e4b5d6c7f80912",
+          "name": "webinar-leads.csv",
+          "source": "file",
+          "status": "awaiting_confirmation",
+          "stopped_reason": null,
+          "auto_start_blocked": null,
+          "counts": {
+            "total_rows": 1200,
+            "parsed_rows": 1200,
+            "billable": 1130,
+            "duplicates": 42,
+            "invalid_syntax": 18,
+            "blank": 10,
+            "verified": 0,
+            "valid": 0,
+            "invalid": 0,
+            "accept_all": 0,
+            "unknown": 0
+          },
+          "batches": { "total": 0, "done": 0 },
+          "progress_percent": 100,
+          "result_files": null,
+          "result_expires_at": null,
+          "results_expires_at": null,
+          "results_available": false,
+          "results_unavailable_reason": null,
+          "links": {
+            "self": "/v2/email-verifications/6703f1c2a9e4b5d6c7f80912",
+            "job": "/v2/jobs/6703f1c2a9e4b5d6c7f80912",
+            "results": null
+          },
+          "owner": {
+            "id": "64b7c0ffee0123456789abcd",
+            "first_name": "Emily",
+            "last_name": "Carter",
+            "photo_url": null
+          },
+          "created_by": {
+            "id": "64b7c0ffee0123456789abcd",
+            "name": "Emily Carter"
+          },
+          "error": null,
+          "created_at": "2026-10-08T14:05:12.000Z",
+          "updated_at": "2026-10-08T14:05:12.000Z"
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T14:07:55.000Z",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "page_size": 25,
+          "total_pages": 1,
+          "total_count": 1
+        }
+      }
+    }
+  },
+  "POST /v2/email-verifications": {
+    "status": 202,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2a9e4b5d6c7f80912",
+        "name": "CRM sync",
+        "source": "api",
+        "status": "queued",
+        "stopped_reason": null,
+        "auto_start_blocked": null,
+        "counts": {
+          "total_rows": 0,
+          "parsed_rows": 0,
+          "billable": 0,
+          "duplicates": 0,
+          "invalid_syntax": 0,
+          "blank": 0,
+          "verified": 0,
+          "valid": 0,
+          "invalid": 0,
+          "accept_all": 0,
+          "unknown": 0
+        },
+        "batches": { "total": 0, "done": 0 },
+        "progress_percent": 0,
+        "result_files": null,
+        "result_expires_at": null,
+        "results_expires_at": null,
+        "results_available": false,
+        "results_unavailable_reason": null,
+        "links": {
+          "self": "/v2/email-verifications/6703f1c2a9e4b5d6c7f80912",
+          "job": "/v2/jobs/6703f1c2a9e4b5d6c7f80912",
+          "results": null
+        },
+        "owner": {
+          "id": "64b7c0ffee0123456789abcd",
+          "first_name": "Emily",
+          "last_name": "Carter",
+          "photo_url": null
+        },
+        "created_by": {
+          "id": "64b7c0ffee0123456789abcd",
+          "name": "Emily Carter"
+        },
+        "error": null,
+        "created_at": "2026-10-08T14:05:12.000Z",
+        "updated_at": "2026-10-08T14:05:12.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-08T14:07:55.000Z" }
+    }
+  },
+  "GET /v2/email-verifications/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2a9e4b5d6c7f80912",
+        "name": "webinar-leads.csv",
+        "source": "file",
+        "status": "awaiting_confirmation",
+        "stopped_reason": null,
+        "auto_start_blocked": null,
+        "counts": {
+          "total_rows": 1200,
+          "parsed_rows": 1200,
+          "billable": 1130,
+          "duplicates": 42,
+          "invalid_syntax": 18,
+          "blank": 10,
+          "verified": 0,
+          "valid": 0,
+          "invalid": 0,
+          "accept_all": 0,
+          "unknown": 0
+        },
+        "batches": { "total": 0, "done": 0 },
+        "progress_percent": 100,
+        "result_files": null,
+        "result_expires_at": null,
+        "results_expires_at": null,
+        "results_available": false,
+        "results_unavailable_reason": null,
+        "links": {
+          "self": "/v2/email-verifications/6703f1c2a9e4b5d6c7f80912",
+          "job": "/v2/jobs/6703f1c2a9e4b5d6c7f80912",
+          "results": null
+        },
+        "owner": {
+          "id": "64b7c0ffee0123456789abcd",
+          "first_name": "Emily",
+          "last_name": "Carter",
+          "photo_url": null
+        },
+        "created_by": {
+          "id": "64b7c0ffee0123456789abcd",
+          "name": "Emily Carter"
+        },
+        "error": null,
+        "created_at": "2026-10-08T14:05:12.000Z",
+        "updated_at": "2026-10-08T14:05:12.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-08T14:07:55.000Z" }
+    }
+  },
+  "POST /v2/email-verifications/{id}/cancel": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2a9e4b5d6c7f80912",
+        "name": "webinar-leads.csv",
+        "source": "file",
+        "status": "cancelled",
+        "stopped_reason": "cancelled_by_user",
+        "auto_start_blocked": null,
+        "counts": {
+          "total_rows": 1200,
+          "parsed_rows": 1200,
+          "billable": 1130,
+          "duplicates": 42,
+          "invalid_syntax": 18,
+          "blank": 10,
+          "verified": 400,
+          "valid": 290,
+          "invalid": 80,
+          "accept_all": 22,
+          "unknown": 8
+        },
+        "batches": { "total": 12, "done": 4 },
+        "progress_percent": 0,
+        "result_files": null,
+        "result_expires_at": null,
+        "results_expires_at": null,
+        "results_available": false,
+        "results_unavailable_reason": null,
+        "links": {
+          "self": "/v2/email-verifications/6703f1c2a9e4b5d6c7f80912",
+          "job": "/v2/jobs/6703f1c2a9e4b5d6c7f80912",
+          "results": null
+        },
+        "owner": {
+          "id": "64b7c0ffee0123456789abcd",
+          "first_name": "Emily",
+          "last_name": "Carter",
+          "photo_url": null
+        },
+        "created_by": {
+          "id": "64b7c0ffee0123456789abcd",
+          "name": "Emily Carter"
+        },
+        "error": null,
+        "created_at": "2026-10-08T14:05:12.000Z",
+        "updated_at": "2026-10-08T14:07:55.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-08T14:07:55.000Z" }
+    }
+  },
+  "GET /v2/email-verifications/{id}/results": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "email": "jane.doe@example.com",
+          "status": "valid",
+          "account": "emily.carter.sample",
+          "domain": "intercom.com",
+          "domain_status": "valid",
+          "smtp_provider": "aspmx.l.google.com",
+          "provider": "aspmx.l.google.com",
+          "free_email": false
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T14:07:55.000Z",
+        "pagination": { "next_cursor": "Mw", "limit": 4 }
+      }
+    }
+  },
+  "POST /v2/email-verifications/{id}/start": {
+    "status": 202,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2a9e4b5d6c7f80912",
+        "name": "webinar-leads.csv",
+        "source": "file",
+        "status": "verifying",
+        "stopped_reason": null,
+        "auto_start_blocked": null,
+        "counts": {
+          "total_rows": 1200,
+          "parsed_rows": 1200,
+          "billable": 1130,
+          "duplicates": 42,
+          "invalid_syntax": 18,
+          "blank": 10,
+          "verified": 0,
+          "valid": 0,
+          "invalid": 0,
+          "accept_all": 0,
+          "unknown": 0
+        },
+        "batches": { "total": 12, "done": 0 },
+        "progress_percent": 0,
+        "result_files": null,
+        "result_expires_at": null,
+        "results_expires_at": null,
+        "results_available": false,
+        "results_unavailable_reason": null,
+        "links": {
+          "self": "/v2/email-verifications/6703f1c2a9e4b5d6c7f80912",
+          "job": "/v2/jobs/6703f1c2a9e4b5d6c7f80912",
+          "results": null
+        },
+        "owner": {
+          "id": "64b7c0ffee0123456789abcd",
+          "first_name": "Emily",
+          "last_name": "Carter",
+          "photo_url": null
+        },
+        "created_by": {
+          "id": "64b7c0ffee0123456789abcd",
+          "name": "Emily Carter"
+        },
+        "error": null,
+        "created_at": "2026-10-08T14:05:12.000Z",
+        "updated_at": "2026-10-08T14:07:55.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-08T14:07:55.000Z" }
+    }
+  },
+  "GET /v2/email-verifications/history": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "6703f4aa1b2c3d4e5f607182",
+          "email": "jane.doe@example.com",
+          "status": "valid",
+          "provider": "aspmx.l.google.com",
+          "domain": "intercom.com",
+          "free_email": false,
+          "owner": {
+            "id": "64b7c0ffee0123456789abcd",
+            "first_name": "Emily",
+            "last_name": "Carter",
+            "photo_url": null
+          },
+          "verified_by": {
+            "id": "64b7c0ffee0123456789abcd",
+            "name": "Emily Carter"
+          },
+          "created_at": "2026-10-08T13:58:02.000Z"
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T14:07:55.000Z",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "page_size": 25,
+          "total_pages": 1,
+          "total_count": 1
+        }
+      }
+    }
+  },
+  "POST /v2/email-verifications/inspect": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "headers": ["First name"],
+        "preview": [["Emily"]],
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "has_header": true,
+        "email_column_candidates": [
+          { "index": 2, "header": "Email", "sample": "jane.doe@example.com" }
+        ],
+        "suggested_email_column": 2
+      },
+      "metadata": { "timestamp": "2026-10-08T14:07:55.000Z" }
+    }
+  },
+  "GET /v2/email-verifier": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "email": "jane.doe@example.com",
+        "status": "valid",
+        "account": "emily.carter.sample",
+        "domain": "intercom.com",
+        "domain_status": "valid",
+        "smtp_provider": "aspmx.l.google.com",
+        "free_email": false
+      },
+      "metadata": {
+        "timestamp": "2026-10-08T14:07:55.000Z",
+        "credits": {
+          "email_search": 482,
+          "email_verification": 499,
+          "reset_at": "2026-11-01T00:00:00.000Z"
+        }
+      }
+    }
+  },
+  "POST /v2/email/find": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "email": "jane.doe@example.com",
+        "status": "valid",
+        "account": "emily.carter.sample",
+        "domain": "intercom.com",
+        "domain_status": "valid",
+        "smtp_provider": "aspmx.l.google.com",
+        "free_email": false
+      },
+      "metadata": {
+        "timestamp": "2026-10-08T14:07:55.000Z",
+        "credits": {
+          "email_search": 482,
+          "email_verification": 499,
+          "reset_at": "2026-11-01T00:00:00.000Z"
+        }
+      }
+    }
+  },
+  "POST /v2/email/verify": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "email": "jane.doe@example.com",
+        "status": "valid",
+        "account": "emily.carter.sample",
+        "domain": "intercom.com",
+        "domain_status": "valid",
+        "smtp_provider": "aspmx.l.google.com",
+        "free_email": false
+      },
+      "metadata": {
+        "timestamp": "2026-10-08T14:07:55.000Z",
+        "credits": {
+          "email_search": 482,
+          "email_verification": 499,
+          "reset_at": "2026-11-01T00:00:00.000Z"
+        }
+      }
+    }
+  },
+  "POST /v2/search/matching-titles": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [{ "title": "ceo", "count": 412318 }],
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "limit": 3,
+        "returned": 3,
+        "cached": false
+      }
+    }
+  },
+  "POST /v2/search/smart-job-titles": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "intent": "Senior procurement leaders in Germany",
+        "titles": [
+          {
+            "title": "Leiter Einkauf",
+            "level": "SAME_ROLE",
+            "new_people": 2615
+          }
+        ],
+        "exclude_titles": [{ "title": "Praktikant", "removed_people": 41 }]
+      },
+      "metadata": { "timestamp": "2026-10-05T10:00:00.000Z", "cached": false }
+    }
+  },
+  "POST /v2/search/suggest": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "value": "Australia",
+          "level": "country",
+          "city": null,
+          "state": null,
+          "state_code": null,
+          "country": "Australia",
+          "country_code": "AU",
+          "type": "location"
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "type": "location",
+        "query": "aust"
+      }
+    }
+  },
+  "GET /v2/enums": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "industries": { "Arts & Crafts": ["Arts & Crafts"] },
+        "countries": ["AD"],
+        "employee_ranges": ["1-10"],
+        "company_types": ["Privately Held"],
+        "business_types": ["B2B"],
+        "revenue_streams": ["Professional Services"],
+        "keywords_sources": ["specialties"],
+        "departments": { "Consulting": ["Consultant"] },
+        "seniorities": ["Owner"],
+        "regions": { "Americas": ["US"] },
+        "ai_industries": { "Finance and Insurance": ["Banking and Lending"] }
+      },
+      "metadata": { "timestamp": "2026-10-08T09:30:00.000Z" }
+    }
+  },
+  "GET /v2/enums/{name}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": ["Owner"],
+      "metadata": { "timestamp": "2026-10-08T09:30:00.000Z" }
+    }
+  },
+  "GET /v2/api-logs": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "6704f0b2c1d2e3f405162738",
+          "time": "2026-10-08T09:12:44.512Z",
+          "key_id": "66f2a1b3c4d5e6f708192a3b",
+          "key_name": "CRM sync",
+          "method": "POST",
+          "path": "/v2/email/find",
+          "status_code": 200,
+          "duration_ms": 1840,
+          "request_body": "{\"data\":{\"full_name\":\"Jane Doe\",\"domain\":\"example.com\"}}"
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "pagination": {
+          "per_page": 1,
+          "has_more": true,
+          "next_cursor": "1791450764512_6704f0b2c1d2e3f405162738"
+        }
+      }
+    }
+  },
+  "GET /v2/rate-limits": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "tier": "tier99",
+        "plan_name": "Growth",
+        "enforced_channels": ["api"],
+        "enforced": true,
+        "buckets": {
+          "search": {
+            "limits": { "second": 20, "minute": 400, "day": 4000 },
+            "used": { "minute": 3, "day": 36 },
+            "reset": { "minute": 42, "day": 52182 },
+            "month": null
+          },
+          "enrich": {
+            "limits": { "second": 20, "minute": 600, "day": 8000 },
+            "used": { "minute": 12, "day": 144 },
+            "reset": { "minute": 42, "day": 52182 },
+            "month": null
+          },
+          "jobs": {
+            "limits": { "second": 2, "minute": 30, "day": 1000 },
+            "used": { "minute": 0, "day": 0 },
+            "reset": { "minute": 42, "day": 52182 },
+            "month": null
+          },
+          "poll": {
+            "limits": { "second": 10, "minute": 600, "day": 864000 },
+            "used": { "minute": 0, "day": 0 },
+            "reset": { "minute": 42, "day": 52182 },
+            "month": null
+          },
+          "email": {
+            "limits": { "second": 20, "minute": 1200, "day": 1728000 },
+            "used": { "minute": 4, "day": 48 },
+            "reset": { "minute": 42, "day": 52182 },
+            "month": null
+          }
+        }
+      },
+      "metadata": { "timestamp": "2026-11-04T09:30:18.000Z" }
+    }
+  },
+  "POST /v2/companies/lists/remove": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": { "removed": 2 },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "POST /v2/companies/lists/set": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2d4e5f6a7b8c9d0e1",
+        "type": "companies_lists_set",
+        "status": "done",
+        "total": 2,
+        "processed": 2,
+        "progress_percent": 100,
+        "result": { "updated": 2, "skipped": 0 },
+        "error": null,
+        "resource_url": null,
+        "created_at": "2026-10-08T12:00:00.000Z",
+        "finished_at": "2026-10-08T12:00:00.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "GET /v2/lists": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "66f1a2b3c4d5e6f7a8b9c0d1",
+          "name": "Q4 SaaS founders",
+          "type": "people",
+          "records_count": 128,
+          "last_added_record_at": "2026-10-02T14:03:11.000Z",
+          "created_at": "2026-09-28T09:12:44.000Z",
+          "updated_at": "2026-10-02T14:03:11.000Z",
+          "owner": {
+            "id": "64f0c1d2e3f4a5b6c7d8e9f0",
+            "first_name": "Dana",
+            "last_name": "Reyes",
+            "photo_url": null
+          }
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T12:00:00.000Z",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "total_pages": 1,
+          "total_count": 1
+        },
+        "sort_by": null,
+        "sort_direction": null
+      }
+    }
+  },
+  "POST /v2/lists": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "66f1a2b3c4d5e6f7a8b9c0d1",
+        "name": "Q4 SaaS founders",
+        "type": "people",
+        "records_count": 0,
+        "last_added_record_at": null,
+        "created_at": "2026-09-28T09:12:44.000Z",
+        "updated_at": "2026-09-28T09:12:44.000Z",
+        "owner": {
+          "id": "64f0c1d2e3f4a5b6c7d8e9f0",
+          "first_name": "Dana",
+          "last_name": "Reyes",
+          "photo_url": null
+        }
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "GET /v2/lists/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "66f1a2b3c4d5e6f7a8b9c0d1",
+        "name": "Q4 SaaS founders",
+        "type": "people",
+        "records_count": 128,
+        "last_added_record_at": "2026-10-02T14:03:11.000Z",
+        "created_at": "2026-09-28T09:12:44.000Z",
+        "updated_at": "2026-10-02T14:03:11.000Z",
+        "owner": {
+          "id": "64f0c1d2e3f4a5b6c7d8e9f0",
+          "first_name": "Dana",
+          "last_name": "Reyes",
+          "photo_url": null
+        }
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "DELETE /v2/lists/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2d4e5f6a7b8c9d0e1",
+        "type": "list_delete",
+        "status": "done",
+        "total": 128,
+        "processed": 128,
+        "progress_percent": 100,
+        "result": { "list": true, "records_deleted": 0 },
+        "error": null,
+        "resource_url": null,
+        "created_at": "2026-10-08T12:00:00.000Z",
+        "finished_at": "2026-10-08T12:00:00.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "PATCH /v2/lists/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "66f1a2b3c4d5e6f7a8b9c0d1",
+        "name": "Q4 SaaS founders (EU)",
+        "type": "people",
+        "records_count": 128,
+        "last_added_record_at": "2026-10-02T14:03:11.000Z",
+        "created_at": "2026-09-28T09:12:44.000Z",
+        "updated_at": "2026-10-08T12:00:00.000Z",
+        "owner": {
+          "id": "64f0c1d2e3f4a5b6c7d8e9f0",
+          "first_name": "Dana",
+          "last_name": "Reyes",
+          "photo_url": null
+        }
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "POST /v2/people/lists/add": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "added": 1,
+        "items": [{ "id": "65a1b2c3d4e5f6a7b8c9d0e1", "status": "added" }]
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "POST /v2/people/lists/remove": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": { "removed": 2 },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "POST /v2/people/lists/set": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2d4e5f6a7b8c9d0e1",
+        "type": "people_lists_set",
+        "status": "done",
+        "total": 3,
+        "processed": 3,
+        "progress_percent": 100,
+        "result": { "updated": 3, "skipped": 0 },
+        "error": null,
+        "resource_url": null,
+        "created_at": "2026-10-08T12:00:00.000Z",
+        "finished_at": "2026-10-08T12:00:00.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "POST /v2/companies/export": {
+    "status": 202,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "66ff0c1e2a4b5c6d7e8f9013",
+        "status": "in_progress",
+        "requested": 1200
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "GET /v2/exports/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "66ff0c1e2a4b5c6d7e8f9013",
+        "name": "VP Sales - fintech",
+        "status": "done",
+        "record_type": "people",
+        "source": {
+          "type": "list",
+          "list_id": "66fe1b2c3d4e5f6a7b8c9d0e",
+          "list_name": "Fintech VPs",
+          "search_id": null
+        },
+        "scope": "all",
+        "file_format": "csv",
+        "counts": {
+          "requested": 1200,
+          "exported": 1198,
+          "with_email": 1010,
+          "withheld_emails": 0
+        },
+        "total": 1198,
+        "credits": { "emails_charged": 412, "total": 412 },
+        "data_file_url": "https://exports.getprospect.com/66ff0c1e2a4b5c6d7e8f9013/9b1f0c2d3e4a5b6c7d8e9f0a1b2c3d4e/VP-Sales-fintech.csv",
+        "stopped_reason": null,
+        "created_at": "2026-10-05T09:00:00.000Z",
+        "owner": {
+          "id": "5f8d0d55b54764421b7156c9",
+          "first_name": "Dana",
+          "last_name": "Reyes",
+          "email": "jane.doe@example.com",
+          "profile_photo": null
+        }
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "POST /v2/people/export": {
+    "status": 202,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "66ff0c1e2a4b5c6d7e8f9013",
+        "status": "in_progress",
+        "requested": 1200
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "GET /v2/jobs/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "66ff0c1e2a4b5c6d7e8f9012",
+        "type": "people_delete",
+        "status": "running",
+        "total": 25000,
+        "processed": 7000,
+        "progress_percent": 28,
+        "result": { "deleted": 6950, "skipped": 50 },
+        "error": null,
+        "resource_url": null,
+        "created_at": "2026-10-05T09:00:00.000Z",
+        "finished_at": null
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "POST /v2/companies/enrichments": {
+    "status": 202,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2a9e4b5d6c7f80931",
+        "type": "companies",
+        "name": "Target accounts",
+        "source": "api",
+        "status": "matching",
+        "stopped_reason": null,
+        "options": { "enrich_email": false, "enrich_phone": false },
+        "progress": { "percent": 10, "done": 1, "total": 3 },
+        "counts": {
+          "rows": 3,
+          "matched": 1,
+          "not_matched": 0,
+          "invalid": 0,
+          "emails_found": 0,
+          "phones_found": 0
+        },
+        "credits_used": { "email": 0, "phone": 0 },
+        "created_at": "2026-10-17T10:00:00.000Z",
+        "started_at": "2026-10-17T10:00:00.000Z",
+        "finished_at": null,
+        "results_expires_at": null,
+        "links": {
+          "self": "/v2/enrichments/6703f1c2a9e4b5d6c7f80931",
+          "job": "/v2/jobs/6703f1c2a9e4b5d6c7f80931",
+          "results": null,
+          "csv": null,
+          "jsonl": null
+        }
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "GET /v2/enrichments": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "6703f1c2a9e4b5d6c7f80931",
+          "type": "people",
+          "name": "Q4 webinar leads",
+          "source": "api",
+          "status": "enriching",
+          "stopped_reason": null,
+          "options": { "enrich_email": true, "enrich_phone": false },
+          "progress": { "percent": 42, "done": 4200, "total": 10000 },
+          "counts": {
+            "rows": 10000,
+            "matched": 6100,
+            "not_matched": 3700,
+            "invalid": 200,
+            "emails_found": 4300,
+            "phones_found": 0
+          },
+          "credits_used": { "email": 3900, "phone": 0 },
+          "created_at": "2026-10-17T10:00:00.000Z",
+          "started_at": "2026-10-17T10:00:00.000Z",
+          "finished_at": null,
+          "results_expires_at": null,
+          "links": {
+            "self": "/v2/enrichments/6703f1c2a9e4b5d6c7f80931",
+            "job": "/v2/jobs/6703f1c2a9e4b5d6c7f80931",
+            "results": null,
+            "csv": null,
+            "jsonl": null
+          }
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-05T09:00:00.000Z",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "total_pages": 1,
+          "total_count": 1
+        }
+      }
+    }
+  },
+  "GET /v2/enrichments/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2a9e4b5d6c7f80931",
+        "type": "people",
+        "name": "Q4 webinar leads",
+        "source": "api",
+        "status": "enriching",
+        "stopped_reason": null,
+        "options": { "enrich_email": true, "enrich_phone": false },
+        "progress": { "percent": 42, "done": 4200, "total": 10000 },
+        "counts": {
+          "rows": 10000,
+          "matched": 6100,
+          "not_matched": 3700,
+          "invalid": 200,
+          "emails_found": 4300,
+          "phones_found": 0
+        },
+        "credits_used": { "email": 3900, "phone": 0 },
+        "created_at": "2026-10-17T10:00:00.000Z",
+        "started_at": "2026-10-17T10:00:00.000Z",
+        "finished_at": null,
+        "results_expires_at": null,
+        "links": {
+          "self": "/v2/enrichments/6703f1c2a9e4b5d6c7f80931",
+          "job": "/v2/jobs/6703f1c2a9e4b5d6c7f80931",
+          "results": null,
+          "csv": null,
+          "jsonl": null
+        }
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "POST /v2/enrichments/{id}/cancel": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2a9e4b5d6c7f80931",
+        "type": "people",
+        "name": "Q4 webinar leads",
+        "source": "api",
+        "status": "cancelled",
+        "stopped_reason": null,
+        "options": { "enrich_email": true, "enrich_phone": false },
+        "progress": { "percent": 42, "done": 4200, "total": 10000 },
+        "counts": {
+          "rows": 10000,
+          "matched": 6100,
+          "not_matched": 3700,
+          "invalid": 200,
+          "emails_found": 4300,
+          "phones_found": 0
+        },
+        "credits_used": { "email": 3900, "phone": 0 },
+        "created_at": "2026-10-17T10:00:00.000Z",
+        "started_at": "2026-10-17T10:00:00.000Z",
+        "finished_at": "2026-10-17T10:04:00.000Z",
+        "results_expires_at": "2026-11-16T10:04:00.000Z",
+        "links": {
+          "self": "/v2/enrichments/6703f1c2a9e4b5d6c7f80931",
+          "job": "/v2/jobs/6703f1c2a9e4b5d6c7f80931",
+          "results": null,
+          "csv": null,
+          "jsonl": null
+        }
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "GET /v2/enrichments/{id}/results": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "identifier": "crm-1",
+          "status": "matched",
+          "matched_by": "linkedin_url",
+          "input": { "linkedin_url": "https://www.linkedin.com/in/jane-doe/" },
+          "person": {
+            "id": "64f1a2b3c4d5e6f7a8b9c0d1",
+            "full_name": "Emily Carter",
+            "first_name": "Emily",
+            "last_name": "Carter",
+            "email": {
+              "status": "valid",
+              "address": "jane.doe@example.com",
+              "domain": "intercom.com",
+              "domain_status": null,
+              "provider": "google.com",
+              "verified_at": "2026-06-18T09:12:44.000Z",
+              "checked_at": "2026-06-18T09:12:44.000Z",
+              "revealed": true
+            },
+            "mobile_phone": {
+              "status": "not_requested",
+              "number": null,
+              "numbers": [],
+              "type": null,
+              "revealed": false,
+              "checked_at": null
+            },
+            "location": {
+              "city": "San Francisco",
+              "state": "California",
+              "state_code": "CA",
+              "country": "United States",
+              "country_code": "US",
+              "time_zone": "America/Los_Angeles",
+              "time_zone_offset": -7
+            },
+            "linkedin_url": "https://www.linkedin.com/in/emily-carter-sample/",
+            "linkedin_id": 712345678,
+            "followers": 1240,
+            "primary_position": {
+              "job_title": "Senior Product Marketing Manager",
+              "normalized_job_title": "Product Marketing Manager",
+              "seniority": "Manager",
+              "departments": ["Marketing"],
+              "start_date": "2024-11",
+              "company": {
+                "id": "64f1a2b3c4d5e6f7a8b9c0d2",
+                "name": "Intercom",
+                "description": "Intercom is a customer service platform that helps businesses talk to customers.",
+                "logo": "https://logos.getprospect.com/64f1a2b3c4d5e6f7a8b9c0d2.jpg",
+                "website": "intercom.com",
+                "email": {
+                  "status": "valid",
+                  "address": "jane.doe@example.com",
+                  "domain": "intercom.com",
+                  "domain_status": null,
+                  "provider": "google.com",
+                  "verified_at": "2026-06-18T09:12:44.000Z",
+                  "checked_at": "2026-06-18T09:12:44.000Z",
+                  "revealed": true
+                },
+                "linkedin_url": "https://www.linkedin.com/company/intercom-inc-/",
+                "social_networks": {
+                  "linkedin_url": "https://www.linkedin.com/company/intercom/",
+                  "facebook_url": "https://www.facebook.com/intercom",
+                  "twitter_url": "https://x.com/intercom",
+                  "instagram_url": "https://www.instagram.com/intercom",
+                  "youtube_url": "https://www.youtube.com/@intercom",
+                  "tiktok_url": null,
+                  "crunchbase_url": "https://www.crunchbase.com/organization/intercom",
+                  "github_url": null,
+                  "pinterest_url": null
+                },
+                "industry": "Software Development",
+                "keywords": ["customer messaging"],
+                "naics_codes": [511210],
+                "ai_industries": ["Software and IT"],
+                "type": "Privately Held",
+                "business_type": "B2B",
+                "revenue_stream": "Subscriptions / Recurring",
+                "founded": 2011,
+                "employee_count": 900,
+                "employee_range": "501-1000",
+                "location": {
+                  "city": "San Francisco",
+                  "state": "California",
+                  "state_code": "CA",
+                  "country": "United States",
+                  "country_code": "US",
+                  "raw_address": "55 2nd St, San Francisco, CA 94105"
+                },
+                "other_locations": [
+                  {
+                    "city": "Dublin",
+                    "state": null,
+                    "state_code": null,
+                    "country": "Ireland",
+                    "country_code": "IE",
+                    "raw_address": "2 Dockland Central, Dublin, Ireland"
+                  }
+                ]
+              },
+              "position_index": 0,
+              "id": "64f1a2b3c4d5e6f7a8b9c0e1"
+            },
+            "other_positions": [],
+            "saved": {
+              "id": null,
+              "saved_at": "2026-05-02T11:20:00.000Z",
+              "lists": [
+                {
+                  "id": "64f1a2b3c4d5e6f7a8b9c0f1",
+                  "name": "SaaS Marketing Leaders",
+                  "created_at": "2026-04-01T08:00:00.000Z"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-05T09:00:00.000Z",
+        "pagination": { "next_cursor": "Mw", "limit": 100 }
+      }
+    }
+  },
+  "POST /v2/people/enrichments": {
+    "status": 202,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6703f1c2a9e4b5d6c7f80931",
+        "type": "people",
+        "name": "Q4 webinar leads",
+        "source": "api",
+        "status": "matching",
+        "stopped_reason": null,
+        "options": { "enrich_email": true, "enrich_phone": false },
+        "progress": { "percent": 3, "done": 300, "total": 10000 },
+        "counts": {
+          "rows": 10000,
+          "matched": 180,
+          "not_matched": 120,
+          "invalid": 200,
+          "emails_found": 0,
+          "phones_found": 0
+        },
+        "credits_used": { "email": 0, "phone": 0 },
+        "created_at": "2026-10-17T10:00:00.000Z",
+        "started_at": "2026-10-17T10:00:00.000Z",
+        "finished_at": null,
+        "results_expires_at": null,
+        "links": {
+          "self": "/v2/enrichments/6703f1c2a9e4b5d6c7f80931",
+          "job": "/v2/jobs/6703f1c2a9e4b5d6c7f80931",
+          "results": null,
+          "csv": null,
+          "jsonl": null
+        }
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "GET /v2/trash": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "66ff0d2e3a4b5c6d7e8f9001",
+          "kind": "person",
+          "name": "Ana Silva",
+          "detail": "VP Sales @ Acme",
+          "lists": [
+            {
+              "id": "66fe1b2c3d4e5f6a7b8c9d0e",
+              "name": "Fintech VPs",
+              "deleted": false
+            }
+          ],
+          "deleted_by": {
+            "id": "5f8d0d55b54764421b7156c9",
+            "name": "Dana Reyes"
+          },
+          "deleted_at": "2026-10-05T09:00:00.000Z",
+          "expires_at": "2027-01-03T09:00:00.000Z",
+          "cascade_of_list": null
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-05T09:00:00.000Z",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "total_pages": 1,
+          "total_count": 1
+        }
+      }
+    }
+  },
+  "POST /v2/trash/companies": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "66ff0c1e2a4b5c6d7e8f9012",
+        "type": "companies_delete",
+        "status": "done",
+        "total": 3,
+        "processed": 3,
+        "progress_percent": 100,
+        "result": { "deleted": 3, "skipped": 0 },
+        "error": null,
+        "resource_url": null,
+        "created_at": "2026-10-05T09:00:00.000Z",
+        "finished_at": "2026-10-05T09:00:00.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "POST /v2/trash/people": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "66ff0c1e2a4b5c6d7e8f9012",
+        "type": "people_delete",
+        "status": "done",
+        "total": 3,
+        "processed": 3,
+        "progress_percent": 100,
+        "result": { "deleted": 3, "skipped": 0 },
+        "error": null,
+        "resource_url": null,
+        "created_at": "2026-10-05T09:00:00.000Z",
+        "finished_at": "2026-10-05T09:00:00.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "POST /v2/trash/restore": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "66ff0c1e2a4b5c6d7e8f9012",
+        "type": "trash_restore",
+        "status": "done",
+        "total": 3,
+        "processed": 3,
+        "progress_percent": 100,
+        "result": { "restored": 3, "lists_restored": 0, "skipped": 0 },
+        "error": null,
+        "resource_url": null,
+        "created_at": "2026-10-05T09:00:00.000Z",
+        "finished_at": "2026-10-05T09:00:00.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-05T09:00:00.000Z" }
+    }
+  },
+  "GET /v2/me": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "64f1c2a9e4b0a1b2c3d4e5f6",
+        "email": "jane.doe@example.com",
+        "pending_email": null,
+        "first_name": "Ana",
+        "last_name": "Diaz",
+        "phone": "+15550100000",
+        "country": "es",
+        "timezone": "Europe/Madrid",
+        "profile_photo": null,
+        "linkedin_url": null,
+        "email_verified": true,
+        "phone_verified": true,
+        "status": null,
+        "created_at": "2025-03-01T10:00:00.000Z",
+        "workspace": { "id": 839270, "name": "Acme", "role": "admin" },
+        "auth": {
+          "channel": "api",
+          "api_key_id": "66bb0c1d2e3f4a5b6c7d8e9f",
+          "session_id": null
+        }
+      },
+      "metadata": { "timestamp": "2026-10-08T09:30:00.000Z" }
+    }
+  },
+  "GET /v2/billing/subscription": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "status": "active",
+        "plan": {
+          "id": "64b7f0c2a1e4d3b2c1a09f11",
+          "name": "Growth",
+          "price": 99,
+          "currency": "USD",
+          "is_custom": false,
+          "credits": {
+            "email_search": 10000,
+            "email_verification": 10000,
+            "phone_search": 0
+          },
+          "wallet_plan_credit": true
+        },
+        "quantity": 1,
+        "billing_cycle": {
+          "id": "5ff97ef1e0bd4c14bd314d4a",
+          "name": "Monthly",
+          "period": "month",
+          "discount": 0
+        },
+        "started_at": "2026-10-01T00:00:00.000Z",
+        "expires_at": "2026-11-01T00:00:00.000Z",
+        "next_plan": null,
+        "phone_addon": {
+          "status": "active",
+          "plan": {
+            "id": "64b7f0c2a1e4d3b2c1a09f22",
+            "name": "Phone Search Pro",
+            "price": 10,
+            "currency": "USD",
+            "is_custom": false,
+            "credits": {
+              "email_search": 0,
+              "email_verification": 0,
+              "phone_search": 50
+            },
+            "wallet_plan_credit": true
+          },
+          "quantity": 1
+        },
+        "pause": null,
+        "discount": null,
+        "payer": "company",
+        "gateway": "stripe"
+      },
+      "metadata": { "timestamp": "2026-10-08T09:30:00.000Z" }
+    }
+  },
+  "GET /v2/credits": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "email_search": {
+          "available": 1180,
+          "allowance": 1000,
+          "additional": 150,
+          "permanent": 30
+        },
+        "email_verification": {
+          "available": 35425,
+          "allowance": 35425,
+          "additional": 0,
+          "permanent": 0
+        },
+        "phone_search": {
+          "available": 236,
+          "allowance": 236,
+          "additional": 0,
+          "permanent": 0
+        },
+        "reset_at": "2026-11-01T00:00:00.000Z",
+        "wallet": {
+          "balance": 28.34,
+          "plan_credit": 12.34,
+          "top_up": 16,
+          "plan_credit_renews_at": "2026-11-01T00:00:00.000Z",
+          "auto_top_up_enabled": false,
+          "prices": {
+            "phone": 0.12,
+            "verification": 0.0008,
+            "email_send": 0.04
+          },
+          "top_up_url": "https://app.getprospect.com/settings/subscription?top_up=1"
+        }
+      },
+      "metadata": { "timestamp": "2026-10-08T09:30:00.000Z" }
+    }
+  },
+  "GET /v2/usage/summary": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totals": {
+          "email_search": 42,
+          "email_verification": 120,
+          "phone_search": 3,
+          "email_credits": 42,
+          "verification_credits": 120,
+          "phone_credits": 3,
+          "searches": 18,
+          "enriches": 42,
+          "people_searches": 18,
+          "company_searches": 0,
+          "people_enriches": 42,
+          "company_enriches": 0,
+          "email_finds": 0,
+          "total_credits": 165
+        },
+        "series": [
+          {
+            "key": "2026-10-06",
+            "people_searches": 11,
+            "company_searches": 0,
+            "people_enriches": 30,
+            "company_enriches": 0,
+            "email_finds": 0,
+            "email_search": 30,
+            "email_verification": 120,
+            "phone_search": 3,
+            "email_credits": 30,
+            "verification_credits": 120,
+            "phone_credits": 3,
+            "searches": 11,
+            "enriches": 30
+          }
+        ]
+      },
+      "metadata": { "timestamp": "2026-10-08T09:30:00.000Z" }
+    }
+  },
+  "GET /v2/webhooks": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "6702a1b2c3d4e5f607182930",
+          "url": "https://hooks.zapier.com/hooks/standard/1/abc/",
+          "events": ["person.saved"],
+          "status": "active",
+          "disabled_reason": null,
+          "api_version": "2026-10",
+          "description": "New saved people to Zapier",
+          "type": "https",
+          "sequence_ids": [],
+          "reply_categories": [],
+          "created_by_user_id": "64a1b2c3d4e5f60718293a4b",
+          "api_key_id": null,
+          "last_delivery": {
+            "at": "2026-10-08T11:58:02.000Z",
+            "delivered": true,
+            "status_code": 200,
+            "status_class": "2xx"
+          },
+          "created_at": "2026-10-06T09:00:00.000Z",
+          "updated_at": "2026-10-08T11:58:02.000Z"
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T12:00:00.000Z",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "total_pages": 1,
+          "total_count": 1
+        }
+      }
+    }
+  },
+  "POST /v2/webhooks": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6702a1b2c3d4e5f607182930",
+        "url": "https://hooks.zapier.com/hooks/standard/1/abc/",
+        "events": ["person.saved"],
+        "status": "active",
+        "disabled_reason": null,
+        "api_version": "2026-10",
+        "description": "New saved people to Zapier",
+        "type": "https",
+        "sequence_ids": [],
+        "reply_categories": [],
+        "created_by_user_id": "64a1b2c3d4e5f60718293a4b",
+        "api_key_id": null,
+        "last_delivery": null,
+        "created_at": "2026-10-06T09:00:00.000Z",
+        "updated_at": "2026-10-08T11:58:02.000Z",
+        "secret": "whsec_example"
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "GET /v2/webhooks/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6702a1b2c3d4e5f607182930",
+        "url": "https://hooks.zapier.com/hooks/standard/1/abc/",
+        "events": ["person.saved"],
+        "status": "active",
+        "disabled_reason": null,
+        "api_version": "2026-10",
+        "description": "New saved people to Zapier",
+        "type": "https",
+        "sequence_ids": [],
+        "reply_categories": [],
+        "created_by_user_id": "64a1b2c3d4e5f60718293a4b",
+        "api_key_id": null,
+        "last_delivery": {
+          "at": "2026-10-08T11:58:02.000Z",
+          "delivered": true,
+          "status_code": 200,
+          "status_class": "2xx"
+        },
+        "created_at": "2026-10-06T09:00:00.000Z",
+        "updated_at": "2026-10-08T11:58:02.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "DELETE /v2/webhooks/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": null,
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "PATCH /v2/webhooks/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6702a1b2c3d4e5f607182930",
+        "url": "https://hooks.zapier.com/hooks/standard/1/abc/",
+        "events": ["person.saved"],
+        "status": "active",
+        "disabled_reason": null,
+        "api_version": "2026-10",
+        "description": "New saved people to Zapier",
+        "type": "https",
+        "sequence_ids": [],
+        "reply_categories": [],
+        "created_by_user_id": "64a1b2c3d4e5f60718293a4b",
+        "api_key_id": null,
+        "last_delivery": {
+          "at": "2026-10-08T11:58:02.000Z",
+          "delivered": true,
+          "status_code": 200,
+          "status_class": "2xx"
+        },
+        "created_at": "2026-10-06T09:00:00.000Z",
+        "updated_at": "2026-10-08T11:58:02.000Z"
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "GET /v2/webhooks/{id}/deliveries": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "evt_6704b1c2d3e4f5061728394a",
+          "event_type": "person.saved",
+          "status": "pending",
+          "attempt": 2,
+          "delivered": false,
+          "status_code": 503,
+          "status_class": "5xx",
+          "error_code": null,
+          "next_attempt_at": "2026-10-08T12:30:00.000Z",
+          "created_at": "2026-10-08T11:54:00.000Z",
+          "updated_at": "2026-10-08T12:00:00.000Z"
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T12:00:00.000Z",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "total_pages": 1,
+          "total_count": 1
+        }
+      }
+    }
+  },
+  "POST /v2/webhooks/{id}/rotate-secret": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6702a1b2c3d4e5f607182930",
+        "url": "https://hooks.zapier.com/hooks/standard/1/abc/",
+        "events": ["person.saved"],
+        "status": "active",
+        "disabled_reason": null,
+        "api_version": "2026-10",
+        "description": "New saved people to Zapier",
+        "type": "https",
+        "sequence_ids": [],
+        "reply_categories": [],
+        "created_by_user_id": "64a1b2c3d4e5f60718293a4b",
+        "api_key_id": null,
+        "last_delivery": null,
+        "created_at": "2026-10-06T09:00:00.000Z",
+        "updated_at": "2026-10-08T11:58:02.000Z",
+        "secret": "whsec_example"
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "POST /v2/webhooks/{id}/test": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "delivered": true,
+        "status_code": 200,
+        "status_class": "2xx",
+        "error_code": null
+      },
+      "metadata": { "timestamp": "2026-10-08T12:00:00.000Z" }
+    }
+  },
+  "GET /v2/blocklist/companies": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "6705a1c2e4b0f1a2b3c4d5e7",
+          "domain": "acme.com",
+          "created_at": "2026-10-08T09:30:00.000Z"
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "total_pages": 1,
+          "total_count": 1
+        }
+      }
+    }
+  },
+  "DELETE /v2/blocklist/companies/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": { "deleted_ids": ["6705a1c2e4b0f1a2b3c4d5e7"] },
+      "metadata": { "timestamp": "2026-10-08T09:30:00.000Z" }
+    }
+  },
+  "POST /v2/blocklist/companies/add": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "added": [
+          {
+            "identifiers": ["a"],
+            "blocked_company": {
+              "id": "6705a1c2e4b0f1a2b3c4d5e7",
+              "domain": "acme.com",
+              "created_at": "2026-10-08T09:30:00.000Z"
+            }
+          }
+        ],
+        "already_blocked": [
+          {
+            "identifiers": ["c"],
+            "blocked_company": {
+              "id": "64f0c3d2a1b2c3d4e5f60719",
+              "domain": "initech.com",
+              "created_at": "2023-09-01T12:00:00.000Z"
+            }
+          }
+        ],
+        "invalid": [
+          {
+            "identifier": "d",
+            "code": "invalid_format",
+            "field": "domain",
+            "reason": "not a domain"
+          }
+        ]
+      },
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "total": 4,
+        "added_count": 2,
+        "already_blocked_count": 1,
+        "invalid_count": 1
+      }
+    }
+  },
+  "GET /v2/blocklist/people": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "6705a1c2e4b0f1a2b3c4d5e6",
+          "first_name": "John",
+          "last_name": "Smith",
+          "linkedin_url": "https://www.linkedin.com/in/john-smith-42/",
+          "company_domain": null,
+          "created_at": "2026-10-08T09:30:00.000Z"
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "pagination": {
+          "page": 1,
+          "per_page": 25,
+          "total_pages": 1,
+          "total_count": 2
+        }
+      }
+    }
+  },
+  "DELETE /v2/blocklist/people/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": { "deleted_ids": ["64f0c3d2a1b2c3d4e5f60718"] },
+      "metadata": { "timestamp": "2026-10-08T09:30:00.000Z" }
+    }
+  },
+  "POST /v2/blocklist/people/add": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "added": [
+          {
+            "identifiers": ["crm-1"],
+            "blocked_person": {
+              "id": "6705a1c2e4b0f1a2b3c4d5e6",
+              "first_name": "John",
+              "last_name": "Smith",
+              "linkedin_url": "https://www.linkedin.com/in/john-smith-42/",
+              "company_domain": null,
+              "created_at": "2026-10-08T09:30:00.000Z"
+            }
+          }
+        ],
+        "already_blocked": [
+          {
+            "identifiers": ["crm-3"],
+            "blocked_person": {
+              "id": "64f0c3d2a1b2c3d4e5f60718",
+              "first_name": "Mary",
+              "last_name": "Jones",
+              "linkedin_url": null,
+              "company_domain": "acme.com",
+              "created_at": "2023-09-01T12:00:00.000Z"
+            }
+          }
+        ],
+        "invalid": [
+          {
+            "identifier": "crm-4",
+            "code": "invalid_format",
+            "field": "linkedin_url",
+            "reason": "Not a LinkedIn profile URL (https://linkedin.com/in/<profile>)"
+          }
+        ]
+      },
+      "metadata": {
+        "timestamp": "2026-10-08T09:30:00.000Z",
+        "total": 4,
+        "added_count": 2,
+        "already_blocked_count": 1,
+        "invalid_count": 1
+      }
+    }
+  },
+  "GET /v2/custom-field-values": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "record_id": "64f0c0ffee0123456789abcd",
+          "values": {
+            "ICP": "6756b1e2a1b2c3d4e5f60719",
+            "Renewal": "2027-03-01"
+          }
+        }
+      ],
+      "metadata": { "timestamp": "2026-12-09T09:30:00.000Z" }
+    }
+  },
+  "PUT /v2/custom-field-values": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "record_id": "64f0c0ffee0123456789abcd",
+        "values": { "ICP": "6756b1e2a1b2c3d4e5f60719", "Renewal": "2027-03-01" }
+      },
+      "metadata": { "timestamp": "2026-12-09T09:30:00.000Z" }
+    }
+  },
+  "GET /v2/custom-fields": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "6756b1e2a1b2c3d4e5f60718",
+          "entity": "company",
+          "key": "ICP",
+          "label": "ICP",
+          "icon": "target",
+          "type": "select",
+          "options": [{ "id": "6756b1e2a1b2c3d4e5f60719", "label": "Tier 1" }],
+          "position": 0,
+          "created_at": "2026-12-09T09:30:00.000Z",
+          "updated_at": "2026-12-09T09:30:00.000Z"
+        }
+      ],
+      "metadata": { "timestamp": "2026-12-09T09:30:00.000Z", "total_count": 1 }
+    }
+  },
+  "POST /v2/custom-fields": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6756b1e2a1b2c3d4e5f60718",
+        "entity": "company",
+        "key": "ICP",
+        "label": "ICP",
+        "icon": "target",
+        "type": "select",
+        "options": [{ "id": "6756b1e2a1b2c3d4e5f60719", "label": "Tier 1" }],
+        "position": 0,
+        "created_at": "2026-12-09T09:30:00.000Z",
+        "updated_at": "2026-12-09T09:30:00.000Z"
+      },
+      "metadata": { "timestamp": "2026-12-09T09:30:00.000Z" }
+    }
+  },
+  "DELETE /v2/custom-fields/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": { "id": "6756b1e2a1b2c3d4e5f60718", "deleted": true },
+      "metadata": { "timestamp": "2026-12-09T09:30:00.000Z" }
+    }
+  },
+  "PATCH /v2/custom-fields/{id}": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6756b1e2a1b2c3d4e5f60718",
+        "entity": "company",
+        "key": "ICP",
+        "label": "ICP",
+        "icon": "target",
+        "type": "select",
+        "options": [{ "id": "6756b1e2a1b2c3d4e5f60719", "label": "Tier 1" }],
+        "position": 0,
+        "created_at": "2026-12-09T09:30:00.000Z",
+        "updated_at": "2026-12-09T09:30:00.000Z"
+      },
+      "metadata": { "timestamp": "2026-12-09T09:30:00.000Z" }
+    }
+  },
+  "GET /v2/notifications": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": "6ac35b5ffe3fe40ea209b07e",
+          "workspace_id": 830159,
+          "type": "export",
+          "status": "done",
+          "title": "Export completed",
+          "body": "Your export of 1,250 people is ready.",
+          "body_format": "text",
+          "link": {
+            "url": "https://files.example.com/exports/6ac35b5ffe3fe40ea209b07d/people-2026-10-05.csv",
+            "label": "Click here to download.",
+            "kind": "file",
+            "file_name": null
+          },
+          "subject_id": "6ac35b5ffe3fe40ea209b07d",
+          "read": false,
+          "read_at": null,
+          "created_at": "2026-10-05T08:10:07.385Z"
+        }
+      ],
+      "metadata": {
+        "timestamp": "2026-10-05T08:12:31.204Z",
+        "pagination": {
+          "page": 1,
+          "per_page": 20,
+          "total_pages": 3,
+          "total_count": 47
+        },
+        "unread_count": 5
+      },
+      "errors": []
+    }
+  },
+  "POST /v2/notifications/mark-read": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": { "updated_count": 3, "unread_count": 2 },
+      "metadata": { "timestamp": "2026-10-05T08:12:31.204Z" },
+      "errors": []
+    }
+  }
+}

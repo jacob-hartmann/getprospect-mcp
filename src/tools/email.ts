@@ -1,111 +1,84 @@
-/**
- * GetProspect Email Tools
- *
- * Tools for email verification, finding, and lookup.
- */
-
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { getGetProspectClient } from "../getprospect/client-factory.js";
-import {
-  formatAuthError,
-  formatError,
-  formatSuccess,
-  getprospectOutputSchema,
-} from "./utils.js";
+import type { ToolDef } from "./define.js";
+import { emailResult } from "./schemas.js";
 
-export function registerEmailTools(server: McpServer): void {
-  // getprospect.email.verify
-  server.registerTool(
-    "getprospect.email.verify",
-    {
-      title: "Verify Email",
-      description: "Verify the deliverability of an email address.",
-      inputSchema: z.object({
-        email: z.string().describe("Email address to verify"),
-      }),
-      outputSchema: getprospectOutputSchema,
-      annotations: {
-        readOnlyHint: true,
-        idempotentHint: true,
-        openWorldHint: true,
-      },
-    },
-    async (args, extra) => {
-      const clientResult = getGetProspectClient(extra);
-      if (!clientResult.success) return formatAuthError(clientResult.error);
+const findInput = {
+  full_name: z
+    .string()
+    .optional()
+    .describe("Full name. Give this or first_name and last_name."),
+  first_name: z.string().optional().describe("First name."),
+  last_name: z.string().optional().describe("Last name."),
+  domain: z
+    .string()
+    .optional()
+    .describe("Company domain. Gives the best results."),
+  company: z
+    .string()
+    .optional()
+    .describe("Company name, used when domain is unknown."),
+};
 
-      const result = await clientResult.client.request<unknown>({
-        path: "/public/v1/email/verify",
-        method: "GET",
-        params: { email: args.email },
-      });
+const verifyInput = {
+  email: z.string().min(1).describe("Email address to verify."),
+};
 
-      if (!result.success) return formatError(result.error);
-      return formatSuccess(result.data);
-    }
-  );
+const FIND_COST =
+  "Costs 1 email credit per address served that the workspace does not already own.";
+const VERIFY_COST =
+  "Costs wallet money per valid, invalid or accept_all verdict, once per address per workspace.";
 
-  // getprospect.email.find
-  server.registerTool(
-    "getprospect.email.find",
-    {
-      title: "Find Email",
-      description: "Find an email address by person name and company name.",
-      inputSchema: z.object({
-        name: z.string().describe("Full name of the person"),
-        company: z.string().describe("Company name or domain"),
-      }),
-      outputSchema: getprospectOutputSchema,
-      annotations: {
-        readOnlyHint: true,
-        idempotentHint: true,
-        openWorldHint: true,
-      },
-    },
-    async (args, extra) => {
-      const clientResult = getGetProspectClient(extra);
-      if (!clientResult.success) return formatAuthError(clientResult.error);
-
-      const result = await clientResult.client.request<unknown>({
-        path: "/public/v1/email/find",
-        method: "GET",
-        params: { name: args.name, company: args.company },
-      });
-
-      if (!result.success) return formatError(result.error);
-      return formatSuccess(result.data);
-    }
-  );
-
-  // getprospect.email.lookup
-  server.registerTool(
-    "getprospect.email.lookup",
-    {
-      title: "Lookup Contact by Email",
-      description: "Look up contact information by email address.",
-      inputSchema: z.object({
-        email: z.string().describe("Email address to look up"),
-      }),
-      outputSchema: getprospectOutputSchema,
-      annotations: {
-        readOnlyHint: true,
-        idempotentHint: true,
-        openWorldHint: true,
-      },
-    },
-    async (args, extra) => {
-      const clientResult = getGetProspectClient(extra);
-      if (!clientResult.success) return formatAuthError(clientResult.error);
-
-      const result = await clientResult.client.request<unknown>({
-        path: "/public/v1/email/lookup",
-        method: "GET",
-        params: { email: args.email },
-      });
-
-      if (!result.success) return formatError(result.error);
-      return formatSuccess(result.data);
-    }
-  );
-}
+export const emailTools: ToolDef[] = [
+  {
+    name: "getprospect.email.find",
+    title: "Find Email",
+    description: `Find a person's verified business email from their name and company. ${FIND_COST}`,
+    kind: "write",
+    spends: true,
+    method: "POST",
+    path: "/v2/email/find",
+    input: findInput,
+    data: Object.keys(findInput),
+    output: emailResult,
+    slow: true,
+  },
+  {
+    name: "getprospect.email.verify",
+    title: "Verify Email",
+    description: `Check whether an email address is deliverable. ${VERIFY_COST}`,
+    kind: "write",
+    spends: true,
+    method: "POST",
+    path: "/v2/email/verify",
+    input: verifyInput,
+    data: ["email"],
+    output: emailResult,
+    slow: true,
+  },
+  {
+    name: "getprospect.email.find_get",
+    title: "Find Email (GET)",
+    description: `GET twin of getprospect.email.find with the same result; prefer that tool. ${FIND_COST}`,
+    kind: "write",
+    spends: true,
+    method: "GET",
+    path: "/v2/email-finder",
+    input: findInput,
+    query: Object.keys(findInput),
+    output: emailResult,
+    slow: true,
+  },
+  {
+    name: "getprospect.email.verify_get",
+    title: "Verify Email (GET)",
+    description: `GET twin of getprospect.email.verify with the same result; prefer that tool. ${VERIFY_COST}`,
+    kind: "write",
+    spends: true,
+    method: "GET",
+    path: "/v2/email-verifier",
+    input: verifyInput,
+    query: ["email"],
+    output: emailResult,
+    slow: true,
+  },
+];

@@ -1,71 +1,49 @@
 /**
- * HTTP Server for MCP
- *
- * Creates an Express-based HTTP server with:
- * - MCP endpoint with StreamableHTTP transport
- * - Security hardening (helmet, rate limiting, CORS, cache control)
- * - Session management via LRU cache
- * - No OAuth (API key auth is between server and GetProspect, not client and MCP server)
+ * Streamable HTTP transport, served statelessly for both 2026-07-28 and
+ * 2025-era clients, behind security headers, rate limiting and Host/Origin
+ * checks.
  */
 
-import { randomUUID } from "node:crypto";
+import type { Server } from "node:http";
+import {
+  localhostHostValidation,
+  localhostOriginValidation,
+} from "@modelcontextprotocol/express";
+import { toNodeHandler } from "@modelcontextprotocol/node";
+import { createMcpHandler } from "@modelcontextprotocol/server";
 import express from "express";
+import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
-import rateLimit from "express-rate-limit";
-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-
 import type { HttpServerConfig } from "./config.js";
 import { isCorsAllowedPath } from "./cors.js";
-import {
-  SESSION_ID_DISPLAY_LENGTH,
-  JSONRPC_ERROR_INVALID_REQUEST,
-  JSONRPC_ERROR_INTERNAL,
-} from "../constants.js";
-import { LRUCache } from "../utils/lru-cache.js";
+import { createServer, SERVER_NAME } from "./create-server.js";
 
-// ---------------------------------------------------------------------------
-// Constants
-// ---------------------------------------------------------------------------
-
-/** Session idle timeout in milliseconds (30 minutes) */
-const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
-
-/** Session cleanup interval in milliseconds (5 minutes) */
-const CLEANUP_INTERVAL_MS = 5 * 60 * 1000;
-
-/** Rate limit: max requests per window */
 const RATE_LIMIT_MAX = 100;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const SHUTDOWN_TIMEOUT_MS = 5_000;
+const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "::1", "[::1]"]);
 
-/** Rate limit window in milliseconds (1 minute) */
-const RATE_LIMIT_WINDOW_MS = 60 * 1000;
-
-/** Maximum number of concurrent sessions */
-const MAX_SESSIONS = 1000;
-
-// ---------------------------------------------------------------------------
-// HTTP Server
-// ---------------------------------------------------------------------------
-
-/** Track session last activity for idle timeout */
-interface SessionInfo {
-  transport: StreamableHTTPServerTransport;
-  lastActivity: number;
+function internalError(res: express.Response): void {
+  if (res.headersSent) return;
+  res.status(500).json({
+    jsonrpc: "2.0",
+    error: { code: -32603, message: "Internal server error" },
+    id: null,
+  });
 }
 
-/**
- * Start the HTTP server with MCP endpoints.
- */
-export async function startHttpServer(
-  getServer: () => McpServer,
-  config: HttpServerConfig
-): Promise<void> {
-  const { host, port } = config;
-
+export function createHttpApp(host: string): {
+  app: express.Express;
+  close: () => Promise<void>;
+} {
+  const handler = createMcpHandler(createServer, {
+    onerror: (error) => {
+      console.error(`[${SERVER_NAME}] MCP error: ${error.message}`);
+    },
+  });
+  const nodeHandler = toNodeHandler(handler);
   const app = express();
 
-  // Security headers via helmet
   app.use(
     helmet({
       contentSecurityPolicy: {
@@ -80,54 +58,48 @@ export async function startHttpServer(
     })
   );
 
-  // Rate limiting
-  const limiter = rateLimit({
-    windowMs: RATE_LIMIT_WINDOW_MS,
-    limit: RATE_LIMIT_MAX,
-    standardHeaders: true,
-    legacyHeaders: false,
-    message: { error: "Too many requests, please try again later" },
-  });
+  app.use(
+    "/mcp",
+    rateLimit({
+      windowMs: RATE_LIMIT_WINDOW_MS,
+      limit: RATE_LIMIT_MAX,
+      standardHeaders: true,
+      legacyHeaders: false,
+      message: { error: "Too many requests, please try again later" },
+    })
+  );
 
-  app.use("/mcp", limiter);
+  // DNS rebinding protection. Browsers may only call from a local origin; the
+  // Host check applies when bound to loopback, where the valid names are known.
+  if (LOOPBACK_HOSTS.has(host)) app.use(localhostHostValidation());
+  app.use(localhostOriginValidation());
 
-  // CORS middleware
   app.use((req, res, next) => {
-    const origin = req.headers.origin;
+    const { origin } = req.headers;
     if (!origin) {
       next();
       return;
     }
-
-    const isAllowed = isCorsAllowedPath(req.path);
-
-    if (isAllowed) {
-      res.setHeader("Access-Control-Allow-Origin", origin);
-      res.setHeader(
-        "Access-Control-Allow-Methods",
-        "GET, POST, DELETE, OPTIONS"
-      );
-      res.setHeader(
-        "Access-Control-Allow-Headers",
-        "Content-Type, mcp-session-id"
-      );
-      res.setHeader("Access-Control-Max-Age", "86400");
-
-      if (req.method === "OPTIONS") {
-        res.status(204).end();
-        return;
-      }
-
-      next();
+    if (!isCorsAllowedPath(req.path)) {
+      res.status(403).json({ error: "Cross-origin requests not allowed" });
       return;
     }
-
-    res.status(403).json({ error: "Cross-origin requests not allowed" });
-    return;
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+    res.setHeader(
+      "Access-Control-Allow-Headers",
+      "Content-Type, Accept, mcp-protocol-version, mcp-method, mcp-name"
+    );
+    res.setHeader("Access-Control-Max-Age", "86400");
+    if (req.method === "OPTIONS") {
+      res.status(204).end();
+      return;
+    }
+    next();
   });
 
-  // Cache-Control
-  const noCacheMiddleware: express.RequestHandler = (_req, res, next) => {
+  app.use("/mcp", (_req, res, next) => {
     res.setHeader(
       "Cache-Control",
       "no-store, no-cache, must-revalidate, private"
@@ -135,303 +107,67 @@ export async function startHttpServer(
     res.setHeader("Pragma", "no-cache");
     res.setHeader("Expires", "0");
     next();
-  };
-
-  app.use("/mcp", noCacheMiddleware);
-
-  // Parse JSON bodies
-  app.use(express.json());
-
-  // Session management
-  const sessions = new LRUCache<SessionInfo>({
-    maxSize: MAX_SESSIONS,
-    /* v8 ignore start */
-    onEvict: (sessionId, session) => {
-      console.error(
-        `[getprospect-mcp] Evicting session ${sessionId.slice(0, SESSION_ID_DISPLAY_LENGTH)} (max sessions reached)`
-      );
-      try {
-        session.transport.close().catch((err: unknown) => {
-          console.error(
-            `[getprospect-mcp] Error closing evicted session:`,
-            err instanceof Error ? err.message : err
-          );
-        });
-      } catch {
-        // Ignore close errors on eviction
-      }
-    },
-    /* v8 ignore stop */
   });
 
-  // Helper to update session activity
-  const touchSession = (sessionId: string): void => {
-    const session = sessions.get(sessionId);
-    /* v8 ignore start */
-    if (!session) return;
-    /* v8 ignore stop */
-    session.lastActivity = Date.now();
-    sessions.set(sessionId, session);
-  };
+  app.use(express.json({ limit: "100kb" }));
 
-  // Helper to clean up a session
-  const cleanupSession = (sessionId: string): void => {
-    const session = sessions.get(sessionId);
-    /* v8 ignore start */
-    if (!session) return;
-    /* v8 ignore stop */
-    try {
-      session.transport.close().catch((err: unknown) => {
-        console.error(
-          `[getprospect-mcp] Error closing session ${sessionId.slice(0, SESSION_ID_DISPLAY_LENGTH)}:`,
-          /* v8 ignore next */
-          err instanceof Error ? err.message : err
-        );
-      });
-    } catch (err) {
-      console.error(
-        `[getprospect-mcp] Error closing session ${sessionId.slice(0, SESSION_ID_DISPLAY_LENGTH)}:`,
-        /* v8 ignore next */
-        err instanceof Error ? err.message : err
-      );
-    }
-    sessions.delete(sessionId);
-  };
+  app.all("/mcp", async (req, res) => {
+    await nodeHandler(req, res, req.body);
+  });
 
-  // MCP POST handler
-  const mcpPostHandler: express.RequestHandler = async (req, res) => {
-    const sessionId = req.headers["mcp-session-id"] as string | undefined;
-
-    try {
-      let transport: StreamableHTTPServerTransport;
-
-      const existingSession = sessionId ? sessions.get(sessionId) : undefined;
-      if (sessionId && existingSession) {
-        transport = existingSession.transport;
-        touchSession(sessionId);
-      } else if (!sessionId && isInitializeRequest(req.body)) {
-        transport = new StreamableHTTPServerTransport({
-          /* v8 ignore start */
-          sessionIdGenerator: () => randomUUID(),
-          /* v8 ignore stop */
-          onsessioninitialized: (sid) => {
-            sessions.set(sid, {
-              transport,
-              lastActivity: Date.now(),
-            });
-          },
-        });
-
-        transport.onclose = () => {
-          const sid = transport.sessionId;
-          /* v8 ignore start */
-          if (sid && sessions.has(sid)) {
-            sessions.delete(sid);
-          }
-          /* v8 ignore stop */
-        };
-
-        const server = getServer();
-        await server.connect(transport);
-        await transport.handleRequest(req, res, req.body);
-        return;
-      } else if (sessionId && !existingSession) {
-        res.status(404).json({
-          jsonrpc: "2.0",
-          error: {
-            code: JSONRPC_ERROR_INVALID_REQUEST,
-            message: "Session not found",
-          },
-          id: null,
-        });
-        return;
-      } else {
-        res.status(400).json({
-          jsonrpc: "2.0",
-          error: {
-            code: JSONRPC_ERROR_INVALID_REQUEST,
-            message: "Bad Request: No valid session ID provided",
-          },
-          id: null,
-        });
-        return;
-      }
-
-      await transport.handleRequest(req, res, req.body);
-    } catch (error) {
-      console.error("[getprospect-mcp] Error handling MCP request:", error);
-      if (!res.headersSent) {
-        res.status(500).json({
-          jsonrpc: "2.0",
-          error: {
-            code: JSONRPC_ERROR_INTERNAL,
-            message: "Internal server error",
-          },
-          id: null,
-        });
-      }
-    }
-  };
-
-  // MCP GET handler (SSE streams)
-  const mcpGetHandler: express.RequestHandler = async (req, res) => {
-    const sessionId = req.headers["mcp-session-id"] as string | undefined;
-
-    const session = sessionId ? sessions.get(sessionId) : undefined;
-    if (!sessionId || !session) {
-      res.status(sessionId ? 404 : 400).json({
-        jsonrpc: "2.0",
-        error: {
-          code: JSONRPC_ERROR_INVALID_REQUEST,
-          message: sessionId ? "Session not found" : "Missing session ID",
-        },
-        id: null,
-      });
-      return;
-    }
-
-    touchSession(sessionId);
-    await session.transport.handleRequest(req, res);
-  };
-
-  // MCP DELETE handler (session termination)
-  const mcpDeleteHandler: express.RequestHandler = async (req, res) => {
-    const sessionId = req.headers["mcp-session-id"] as string | undefined;
-    const session = sessionId ? sessions.get(sessionId) : undefined;
-
-    if (!sessionId || !session) {
-      res.status(sessionId ? 404 : 400).json({
-        jsonrpc: "2.0",
-        error: {
-          code: JSONRPC_ERROR_INVALID_REQUEST,
-          message: sessionId ? "Session not found" : "Missing session ID",
-        },
-        id: null,
-      });
-      return;
-    }
-
-    try {
-      await session.transport.handleRequest(req, res);
-    } catch (error) {
-      console.error(
-        "[getprospect-mcp] Error handling session termination:",
-        error
-      );
-      if (!res.headersSent) {
-        res.status(500).json({
-          jsonrpc: "2.0",
-          error: {
-            code: JSONRPC_ERROR_INTERNAL,
-            message: "Error processing session termination",
-          },
-          id: null,
-        });
-      }
-    }
-  };
-
-  // Register routes (no auth middleware needed)
-  app.post("/mcp", mcpPostHandler);
-  app.get("/mcp", mcpGetHandler);
-  app.delete("/mcp", mcpDeleteHandler);
-
-  // Global error handler
   app.use(
     (
-      err: Error,
+      error: Error & { status?: number },
       _req: express.Request,
       res: express.Response,
       _next: express.NextFunction
     ) => {
-      console.error("[getprospect-mcp] Unhandled error:", err);
-
-      if (!res.headersSent) {
-        res.status(500).json({
-          jsonrpc: "2.0",
-          error: {
-            code: JSONRPC_ERROR_INTERNAL,
-            message: "Internal server error",
-          },
-          id: null,
-        });
+      // Body parser errors carry a 4xx status. The message can quote the body,
+      // so it is not logged.
+      if (error.status && error.status < 500) {
+        res.status(error.status).json({ error: "Invalid request body" });
+        return;
       }
+      console.error(`[${SERVER_NAME}] Unhandled error: ${error.name}`);
+      internalError(res);
     }
   );
 
-  // Start session cleanup interval
-  const cleanupInterval = setInterval(() => {
-    const now = Date.now();
-    for (const [sessionId, session] of sessions.entries()) {
-      if (now - session.lastActivity > SESSION_IDLE_TIMEOUT_MS) {
-        console.error(
-          `[getprospect-mcp] Closing idle session ${sessionId.slice(0, SESSION_ID_DISPLAY_LENGTH)}...`
-        );
-        cleanupSession(sessionId);
-      }
-    }
-  }, CLEANUP_INTERVAL_MS);
+  return { app, close: () => handler.close() };
+}
 
-  cleanupInterval.unref();
+export async function startHttpServer(
+  config: HttpServerConfig
+): Promise<Server> {
+  const { host, port } = config;
+  const { app, close } = createHttpApp(host);
 
-  // Start listening
-  await new Promise<void>((resolve, reject) => {
-    const server = app.listen(port, host, () => {
-      console.error(
-        `[getprospect-mcp] HTTP server listening on ${host}:${port}`
-      );
-      console.error(
-        `[getprospect-mcp] MCP endpoint: http://${host}:${port}/mcp`
-      );
-      resolve();
+  const server = await new Promise<Server>((resolve, reject) => {
+    // Express 5 passes listen errors, such as a taken port, to this callback.
+    const listener = app.listen(port, host, (error) => {
+      if (error) reject(error);
+      else resolve(listener);
     });
-
-    server.on("error", reject);
-
-    // Graceful shutdown handler
-    const shutdown = (signal: string): void => {
-      console.error(
-        `[getprospect-mcp] Received ${signal}, shutting down gracefully...`
-      );
-
-      server.close(() => {
-        console.error("[getprospect-mcp] HTTP server closed");
-      });
-
-      clearInterval(cleanupInterval);
-
-      console.error(
-        `[getprospect-mcp] Closing ${sessions.size} active session(s)...`
-      );
-      for (const [sessionId, session] of sessions.entries()) {
-        try {
-          /* v8 ignore start */
-          session.transport.close().catch((err: unknown) => {
-            console.error(
-              `[getprospect-mcp] Error closing session ${sessionId.slice(0, SESSION_ID_DISPLAY_LENGTH)}:`,
-              err instanceof Error ? err.message : err
-            );
-          });
-          /* v8 ignore stop */
-        } catch {
-          // Ignore close errors during shutdown
-        }
-      }
-      sessions.clear();
-
-      setTimeout(() => {
-        console.error("[getprospect-mcp] Shutdown complete");
-        process.exit(0);
-      }, 5000);
-    };
-
-    process.on("SIGINT", () => {
-      shutdown("SIGINT");
-    });
-    /* v8 ignore start */
-    process.on("SIGTERM", () => {
-      shutdown("SIGTERM");
-    });
-    /* v8 ignore stop */
   });
+  console.error(
+    `[${SERVER_NAME}] MCP endpoint: http://${host}:${String(port)}/mcp`
+  );
+
+  if (!LOOPBACK_HOSTS.has(host)) {
+    console.error(
+      `[${SERVER_NAME}] WARNING: this endpoint has no client authentication. ` +
+        "Anyone who can reach the port can use the configured GetProspect account."
+    );
+  }
+
+  const shutdown = (signal: string): void => {
+    console.error(`[${SERVER_NAME}] Received ${signal}, shutting down`);
+    setTimeout(() => process.exit(0), SHUTDOWN_TIMEOUT_MS).unref();
+    server.close();
+    void close();
+  };
+  process.once("SIGINT", shutdown);
+  process.once("SIGTERM", shutdown);
+
+  return server;
 }

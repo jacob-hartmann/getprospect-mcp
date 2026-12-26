@@ -21,7 +21,7 @@ Before opening an issue, please:
 
 1. **Read the documentation** - Check the [README](./README.md) and inline code comments
 2. **Check existing issues** - Your question may already be answered
-3. **Search the GetProspect API docs** - Many issues relate to GetProspect itself: <https://getprospect.com/api>
+3. **Search the GetProspect API docs** - Many issues relate to GetProspect itself: <https://getprospect.com/api-docs>
 4. **Check the MCP documentation** - For protocol-level questions: <https://modelcontextprotocol.io/>
 
 ## Opening Issues

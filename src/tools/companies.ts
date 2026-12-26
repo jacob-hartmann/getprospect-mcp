@@ -1,196 +1,119 @@
-/**
- * GetProspect Company Tools
- *
- * Tools for managing CRM companies.
- */
-
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { getGetProspectClient } from "../getprospect/client-factory.js";
+import type { ToolDef } from "./define.js";
 import {
-  formatAuthError,
-  formatError,
-  formatSuccess,
-  buildParams,
-  getprospectOutputSchema,
-} from "./utils.js";
+  anyObject,
+  buckets,
+  company,
+  companyLookup,
+  identifier,
+  idempotencyKey,
+  job,
+  objectId,
+  selection,
+} from "./schemas.js";
 
-export function registerCompanyTools(server: McpServer): void {
-  // getprospect.companies.search
-  server.registerTool(
-    "getprospect.companies.search",
-    {
-      title: "Search Companies",
-      description: "Search CRM companies by name.",
-      inputSchema: z.object({
-        name: z.string().describe("Company name to search for"),
-        limit: z
-          .number()
-          .min(1)
-          .max(100)
-          .optional()
-          .describe("Maximum number of results (1-100)"),
-      }),
-      outputSchema: getprospectOutputSchema,
-      annotations: {
-        readOnlyHint: true,
-        idempotentHint: true,
-        openWorldHint: true,
-      },
+const saveItem = z.strictObject({
+  identifier,
+  id: z.string().optional(),
+  linkedin_id: companyLookup.linkedin_id,
+  linkedin_url: z.string().optional(),
+  domain: z.string().optional(),
+});
+
+export const companyTools: ToolDef[] = [
+  {
+    name: "getprospect.companies.get",
+    title: "Get Company",
+    description:
+      "Read one company by id with your workspace's saved details. Free.",
+    kind: "read",
+    method: "GET",
+    path: "/v2/companies/{id}",
+    input: { id: objectId("Company") },
+    output: company,
+  },
+  {
+    name: "getprospect.companies.enrich",
+    title: "Enrich Company",
+    description:
+      "Get a company's full profile by id, LinkedIn, domain or name. Free; data is null when nothing matches.",
+    kind: "read",
+    method: "POST",
+    path: "/v2/companies/enrich",
+    input: companyLookup,
+    data: Object.keys(companyLookup),
+    output: company,
+  },
+  {
+    name: "getprospect.companies.bulkEnrich",
+    title: "Bulk Enrich Companies",
+    description:
+      "Enrich up to 50 companies in one request. Free; uses one enrich rate-limit unit per item.",
+    kind: "read",
+    method: "POST",
+    path: "/v2/companies/bulk-enrich",
+    input: {
+      data: z
+        .array(z.strictObject({ identifier, ...companyLookup }))
+        .min(1)
+        .max(50)
+        .describe("Companies to look up."),
     },
-    async (args, extra) => {
-      const clientResult = getGetProspectClient(extra);
-      if (!clientResult.success) return formatAuthError(clientResult.error);
-
-      const params = buildParams({
-        name: args.name,
-        limit: args.limit?.toString(),
-      });
-
-      const result = await clientResult.client.request<unknown>({
-        path: "/api/v1/companies/company/search/query",
-        method: "GET",
-        params,
-      });
-
-      if (!result.success) return formatError(result.error, "company");
-      return formatSuccess(result.data);
-    }
-  );
-
-  // getprospect.companies.get
-  server.registerTool(
-    "getprospect.companies.get",
-    {
-      title: "Get Company",
-      description: "Get details of a specific CRM company.",
-      inputSchema: z.object({
-        companyId: z.string().describe("Company ID"),
-      }),
-      outputSchema: getprospectOutputSchema,
-      annotations: {
-        readOnlyHint: true,
-        idempotentHint: true,
-        openWorldHint: true,
-      },
+    output: buckets,
+  },
+  {
+    name: "getprospect.companies.create",
+    title: "Save Companies",
+    description:
+      "Save up to 500 companies into the workspace and optional company lists. Free.",
+    kind: "write",
+    method: "POST",
+    path: "/v2/companies/save",
+    input: {
+      data: z
+        .array(z.union([z.string(), saveItem]))
+        .min(1)
+        .max(500)
+        .describe("Company ids or items; at most 50 items without an id."),
+      list_ids: z
+        .array(z.string())
+        .max(20)
+        .optional()
+        .describe("Company list ids."),
     },
-    async (args, extra) => {
-      const clientResult = getGetProspectClient(extra);
-      if (!clientResult.success) return formatAuthError(clientResult.error);
-
-      const result = await clientResult.client.request<unknown>({
-        path: `/api/v1/companies/company/${args.companyId}`,
-        method: "GET",
-      });
-
-      if (!result.success) return formatError(result.error, "company");
-      return formatSuccess(result.data);
-    }
-  );
-
-  // getprospect.companies.create
-  server.registerTool(
-    "getprospect.companies.create",
-    {
-      title: "Create Company",
-      description: "Create a new CRM company with the given properties.",
-      inputSchema: z.object({
-        properties: z
-          .array(
-            z.object({
-              property: z
-                .string()
-                .describe("Property name (e.g., 'name', 'domain', 'industry')"),
-              value: z.string().describe("Property value"),
-            })
-          )
-          .describe("Array of company properties"),
-      }),
-      outputSchema: getprospectOutputSchema,
-      annotations: {
-        openWorldHint: true,
-      },
+    output: buckets,
+  },
+  {
+    name: "getprospect.companies.update",
+    title: "Edit Saved Company",
+    description:
+      "Set or clear your workspace's own name for a saved company. Free.",
+    kind: "destroy",
+    method: "PATCH",
+    path: "/v2/companies/{id}/edits",
+    input: {
+      id: objectId("Company"),
+      name: z
+        .string()
+        .max(200)
+        .nullable()
+        .optional()
+        .describe(`Company name. null or "" restores GetProspect's value.`),
     },
-    async (args, extra) => {
-      const clientResult = getGetProspectClient(extra);
-      if (!clientResult.success) return formatAuthError(clientResult.error);
-
-      const result = await clientResult.client.request<unknown>({
-        path: "/api/v1/companies/company",
-        method: "POST",
-        body: { properties: args.properties },
-      });
-
-      if (!result.success) return formatError(result.error, "company");
-      return formatSuccess(result.data);
-    }
-  );
-
-  // getprospect.companies.update
-  server.registerTool(
-    "getprospect.companies.update",
-    {
-      title: "Update Company",
-      description: "Update an existing CRM company's properties.",
-      inputSchema: z.object({
-        companyId: z.string().describe("Company ID"),
-        properties: z
-          .array(
-            z.object({
-              property: z.string().describe("Property name"),
-              value: z.string().describe("New property value"),
-            })
-          )
-          .describe("Array of properties to update"),
-      }),
-      outputSchema: getprospectOutputSchema,
-      annotations: {
-        openWorldHint: true,
-      },
+    output: anyObject,
+  },
+  {
+    name: "getprospect.companies.delete",
+    title: "Move Companies to Trash",
+    description:
+      "Move saved companies to Trash, restorable for 90 days with getprospect.trash.restore. Select by ids or filters; large selections return a running job.",
+    kind: "destroy",
+    method: "POST",
+    path: "/v2/trash/companies",
+    input: {
+      ...selection("companies", 25000),
+      idempotency_key: idempotencyKey,
     },
-    async (args, extra) => {
-      const clientResult = getGetProspectClient(extra);
-      if (!clientResult.success) return formatAuthError(clientResult.error);
-
-      const result = await clientResult.client.request<unknown>({
-        path: `/api/v1/companies/company/${args.companyId}`,
-        method: "PATCH",
-        body: { properties: args.properties },
-      });
-
-      if (!result.success) return formatError(result.error, "company");
-      return formatSuccess(result.data);
-    }
-  );
-
-  // getprospect.companies.delete
-  server.registerTool(
-    "getprospect.companies.delete",
-    {
-      title: "Delete Company",
-      description:
-        "Permanently delete a CRM company. This action cannot be undone.",
-      inputSchema: z.object({
-        companyId: z.string().describe("Company ID"),
-      }),
-      outputSchema: getprospectOutputSchema,
-      annotations: {
-        destructiveHint: true,
-        idempotentHint: true,
-        openWorldHint: true,
-      },
-    },
-    async (args, extra) => {
-      const clientResult = getGetProspectClient(extra);
-      if (!clientResult.success) return formatAuthError(clientResult.error);
-
-      const result = await clientResult.client.request<unknown>({
-        path: `/api/v1/companies/company/${args.companyId}`,
-        method: "DELETE",
-      });
-
-      if (!result.success) return formatError(result.error, "company");
-      return formatSuccess(result.data);
-    }
-  );
-}
+    output: job,
+  },
+];

@@ -1,39 +1,17 @@
-/**
- * Shared Constants
- *
- * Centralized constants used across the application.
- */
-
-// ---------------------------------------------------------------------------
-// API URLs
-// ---------------------------------------------------------------------------
-
-/** GetProspect API base URL */
+/** Default GetProspect API base URL. */
 export const GETPROSPECT_API_BASE_URL = "https://api.getprospect.com";
 
-// ---------------------------------------------------------------------------
-// Timeouts
-// ---------------------------------------------------------------------------
-
-/** Timeout for external API requests in milliseconds (30 seconds) */
+/** Timeout for one API request. */
 export const FETCH_TIMEOUT_MS = 30_000;
 
-// ---------------------------------------------------------------------------
-// HTTP Server
-// ---------------------------------------------------------------------------
+/** Timeout for lookups the vendor says can run for more than a minute (email search, phone find). */
+export const SLOW_FETCH_TIMEOUT_MS = 150_000;
 
-/** Default port for the HTTP server */
+/** Retries after the first attempt, for retryable failures only. */
+export const MAX_RETRIES = 2;
+
+/** A longer Retry-After is reported to the caller instead of being waited out. */
+export const MAX_RETRY_WAIT_MS = 30_000;
+
+/** Default port for the HTTP server. */
 export const DEFAULT_SERVER_PORT = "3000";
-
-/** Number of characters to display from session IDs in logs */
-export const SESSION_ID_DISPLAY_LENGTH = 8;
-
-// ---------------------------------------------------------------------------
-// JSON-RPC Error Codes
-// ---------------------------------------------------------------------------
-
-/** JSON-RPC invalid request error code */
-export const JSONRPC_ERROR_INVALID_REQUEST = -32600;
-
-/** JSON-RPC internal error code */
-export const JSONRPC_ERROR_INTERNAL = -32603;
